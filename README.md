@@ -58,7 +58,7 @@ The Fusion source file isn't included because it contains third-party models of 
 
 ## Quick start
 
-1. **Order the parts:** see [`BOM_AliExpress.md`](BOM_AliExpress.md). Don't forget the two **M2.5 × 8 mm** socket-head screws and nuts for the motor.
+1. **Order the parts:** see [`BOM_AliExpress.md`](BOM_AliExpress.md). Don't forget the two **M3 × 8 mm** socket-head screws and nuts for the motor.
 2. **Print:** open [`print/Coffee_Bean_Slow_Feeder_P1S.3mf`](print/Coffee_Bean_Slow_Feeder_P1S.3mf) in Bambu Studio, or slice the files in [`stl/`](stl/) on any printer (0.2 mm layers, 2–3 walls, 15 % infill, tree supports on build plate only for the body and the base).
 3. **Upload the code:** open [`firmware/coffee_feeder/coffee_feeder.ino`](firmware/coffee_feeder/coffee_feeder.ino) in the Arduino IDE, choose **Arduino Nano** and processor **ATmega328P** (or **ATmega328P (Old Bootloader)** if the upload fails), and click Upload.
 4. **Build:** follow the [build guide](https://jovit.github.io/coffee-bean-slow-feeder/) from section 0 to G.

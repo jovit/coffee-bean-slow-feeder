@@ -18,7 +18,7 @@ These are the exact parts the build guide and the printed slots in the electroni
 
 | Qty | Part | Notes |
 |---:|---|---|
-| 2 + 2 | **M2.5 × 8 mm socket-head screws** and **M2.5 nuts** | Hold the motor. They fit the printed recesses as they are; standard M3 heads are too big (guide E.2 has a workaround with low-head M3). |
+| 2 + 2 | **M3 × 8 mm socket-head screws** and **M3 nuts** | Hold the motor. The heads sit in recesses in the hopper floor. |
 | ~1 m | Thin stranded wire, 22–26 AWG | Several colours helps. The spare JST pigtails also work. |
 | — | Heat-shrink tubing 2–3 mm, or electrical tape | |
 | ~160 g | PLA filament | For the four printed parts. |
@@ -32,7 +32,7 @@ These are the exact parts the build guide and the printed slots in the electroni
 - Wire stripper and flush cutters
 - Heat gun or lighter (for heat-shrink)
 - Helping hands, a small vise, or masking tape
-- 2 mm hex key (for the M2.5 screws)
+- 2.5 mm hex key (for the M3 screws)
 - Small flat screwdriver (for the boost board's adjuster)
 - Pliers
 - Computer and a USB-C **data** cable (to upload the code)
