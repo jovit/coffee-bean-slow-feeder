@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Bean Slow Feeder · Build guide</title>
+<meta name="description" content="Step-by-step build guide for a 3D-printed, battery-powered coffee bean slow feeder for the DF64 Gen 2 grinder.">
+<style>
+:root { --ink:#1b1f24; --muted:#57606a; --line:#d0d7de; --soft:#f6f8fa; --accent:#0b6e4f; --warn:#cf222e; --check:#1a7f37; --tip:#0969da; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #eef1f4; }
+a { color: #0a5ac2; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; }
+nav.top { position: sticky; top: 0; z-index: 5; background: #1b1f24; color: #fff; }
+nav.top .in { max-width: 1180px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 14px; }
+nav.top a { color: #e6edf3; text-decoration: none; }
+nav.top a:hover { text-decoration: underline; }
+nav.top .brand { font-weight: 700; margin-right: 8px; }
+nav.top .pdf { margin-left: auto; background: var(--accent); padding: 4px 12px; border-radius: 6px; font-weight: 600; }
+section.sheet { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 34px; margin: 22px 0; }
+h1 { font-size: 44px; line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.5px; }
+h2 { font-size: 30px; margin: 0 0 6px; display: flex; align-items: center; gap: 14px; }
+h2 .letter { display: inline-flex; width: 46px; height: 46px; border-radius: 10px; background: var(--accent); color: #fff; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+h3 { font-size: 21px; margin: 0; }
+p { margin: 0 0 10px; }
+.lead { font-size: 19px; color: #333; max-width: 900px; }
+.intro { color: #333; max-width: 980px; }
+.step { border-top: 2px solid var(--line); padding-top: 16px; margin-top: 22px; }
+.step-h { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.code { background: var(--ink); color: #fff; font-weight: 700; border-radius: 6px; padding: 2px 10px; font-size: 17px; flex: none; }
+.time { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+.cols.narrowfig { grid-template-columns: 1.25fr 1fr; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.stack figure { margin-top: 10px; }
+.stack figure img { max-width: 1050px; margin: 0 auto; }
+ol, ul { margin: 6px 0 10px; padding-left: 24px; }
+li { margin: 3px 0; }
+.box { border-radius: 8px; padding: 9px 13px; margin: 10px 0; border: 1px solid; }
+.need { background: var(--soft); border-color: var(--line); }
+.check { background: #eefbf1; border-color: #8fd19e; }
+.warn { background: #fff1f0; border-color: #ff9b94; }
+.tip { background: #eef5ff; border-color: #9cc3ff; }
+.box b.t { display: block; margin-bottom: 2px; }
+.need b.t { color: #333; } .check b.t { color: var(--check); } .warn b.t { color: var(--warn); } .tip b.t { color: var(--tip); }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+td.n { text-align: center; font-weight: 700; white-space: nowrap; }
+.wire { display: inline-block; width: 24px; height: 24px; line-height: 21px; text-align: center; border-radius: 50%; border: 2.5px solid #555; font-weight: 700; font-size: 13px; background: #fff; }
+.w-red { border-color: #d62728; } .w-black { border-color: #222; } .w-grey { border-color: #7f7f7f; }
+.w-orange { border-color: #ff7f0e; } .w-yellow { border-color: #d4b000; } .w-green { border-color: #2ca02c; } .w-blue { border-color: #1f77b4; }
+kbd { font: 600 14px ui-monospace, Menlo, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); padding: 0 4px; border-radius: 4px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+.fact { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.fact b { display: block; font-size: 22px; }
+.toc { columns: 2; column-gap: 40px; font-size: 15px; }
+.toc div { break-inside: avoid; margin-bottom: 8px; }
+.toc b { display: block; margin-bottom: 2px; }
+.toc a { text-decoration: none; }
+.cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; }
+.cover-imgs { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: end; }
+.small { font-size: 13px; color: var(--muted); }
+@media screen and (max-width: 860px) {
+  .cols, .cols.narrowfig, .cover-grid, .cover-imgs { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .toc { columns: 1; }
+  section.sheet { padding: 18px; }
+  h1 { font-size: 34px; }
+}
+
+/* ---------- print / PDF ---------- */
+@page { size: 11in 8.5in; margin: 0.42in 0.5in 0.55in 0.5in;
+  @bottom-left { content: "Coffee Bean Slow Feeder · Build guide"; font: 8.5pt -apple-system, Helvetica, Arial, sans-serif; color: #8c959f; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8.5pt -apple-system, Helvetica, Arial, sans-serif; color: #8c959f; } }
+@page cover { @bottom-left { content: none; } @bottom-right { content: none; } }
+@media print {
+  body { background: #fff; font-size: 10.4pt; line-height: 1.42; }
+  nav.top, .no-print { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  section.sheet { border: 0; border-radius: 0; padding: 0; margin: 0; break-before: page; }
+  section.sheet.cover { page: cover; break-before: auto; }
+  h1 { font-size: 36pt; }
+  h2 { font-size: 21pt; }
+  h2 .letter { width: 34px; height: 34px; font-size: 19pt; }
+  h3 { font-size: 14pt; }
+  .lead { font-size: 13pt; }
+  .step { break-inside: avoid; margin-top: 12px; padding-top: 10px; }
+  .step.newpage { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }
+  .cols { gap: 0.3in; }
+  figure img { max-height: 5.6in; width: auto; max-width: 100%; margin: 0 auto; }
+  .stack figure img { max-height: 5.0in; }
+  .compact figure img { max-height: 3.05in; }
+  .figpage figure img { max-height: 6.55in; }
+  .stack.tall figure img { max-height: 5.5in; }
+  table { font-size: 9.6pt; }
+  th, td { padding: 3px 7px; }
+  .box { padding: 6px 10px; margin: 7px 0; }
+  .facts .fact b { font-size: 15pt; }
+  .cover figure img { max-height: 5.9in; }
+  .toc { font-size: 10pt; }
+  a { color: inherit; text-decoration: none; }
+  .avoid { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top no-print"><div class="in">
+  <span class="brand">☕ Coffee Bean Slow Feeder</span>
+  <a href="#zero">0 Start</a><a href="#A">A Print</a><a href="#B">B Code</a><a href="#C">C Solder</a><a href="#D">D Test</a>
+  <a href="#E">E Body</a><a href="#F">F Base</a><a href="#G">G Join</a><a href="#H">H Use</a><a href="#X">Appendix</a>
+  <a class="pdf" href="https://github.com/jovit/coffee-bean-slow-feeder/blob/main/Coffee_Bean_Slow_Feeder_Build_Guide.pdf">⬇ PDF version</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ======================= COVER ======================= -->
+<section class="sheet cover" id="top">
+  <div class="cover-grid">
+    <div>
+      <p class="small" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Build guide · step by step</p>
+      <h1>Coffee Bean Slow Feeder</h1>
+      <p class="lead">A 3D-printed, battery-powered feeder that sits on a <b>DF64 Gen 2</b> grinder. A small motor turns a notched disk that drops beans into the grinder a few at a time.</p>
+      <p>This guide assumes you have never done anything like this before. Every step tells you what you need, exactly what to do, and how to check it worked.</p>
+      <div class="facts">
+        <div class="fact"><b>4 h</b>printing, about 155 g of PLA</div>
+        <div class="fact"><b>3–4 h</b>assembly, including 19 soldered wires</div>
+        <div class="fact"><b>USB-C</b>charging, about 4 h of running per charge</div>
+        <div class="fact"><b>0 glue</b>everything clicks, slides or twists together</div>
+      </div>
+      <div class="box tip"><b class="t">Files and web version</b>
+        Everything (this guide, print files, code) is at <a href="https://github.com/jovit/coffee-bean-slow-feeder">github.com/jovit/coffee-bean-slow-feeder</a>.
+        The web version of this guide is at <a href="https://jovit.github.io/coffee-bean-slow-feeder/">jovit.github.io/coffee-bean-slow-feeder</a>.</div>
+    </div>
+    <figure style="text-align:center"><img src="img/hero.png" alt="The assembled feeder" style="max-width:360px;margin:0 auto"></figure>
+  </div>
+</section>
+
+<!-- ======================= CONTENTS ======================= -->
+<section class="sheet" id="contents">
+  <h2>Contents</h2>
+  <div class="toc">
+    <div><b><a href="#zero">0 · Before you start</a></b>0.1 How this guide works · 0.2 Safety · 0.3 Words used · 0.4 Tools · 0.5 Parts · 0.6 Multimeter basics · 0.7 Soldering basics</div>
+    <div><b><a href="#A">A · Print the parts</a></b>A.1 Print · A.2 Remove supports · A.3 Test the fits</div>
+    <div><b><a href="#B">B · Check the parts and load the code</a></b>B.1 Check the battery · B.2 Install the Arduino IDE · B.3 Upload the code</div>
+    <div><b><a href="#C">C · Solder the electronics (on the table)</a></b>C.1 Dry fit and plan · C.2 USB-C jack · C.3 Button wires · C.4 Wires 1–7 · C.5 Set 5.0 V · C.6–C.10 Wires 8–19 · C.11 Optional low-battery stop · C.12 Inspect</div>
+    <div><b><a href="#D">D · Test on the table</a></b>D.1 First power-on · D.2 Charging test</div>
+    <div><b><a href="#E">E · Build the body</a></b>E.1 Fit the motor · E.2 Screw it in · E.3 Fit the disk · E.4 Motor plug through the cover · E.5 Click the cover in</div>
+    <div><b><a href="#F">F · Put the electronics into the base</a></b>F.1 Button · F.2 Charger · F.3 USB-C jack · F.4 Boost board · F.5 Nano · F.6 Motor driver · F.7 Tidy wires · F.8 Battery</div>
+    <div><b><a href="#G">G · Join the base and the body</a></b>G.1 Plug in the motor · G.2 Twist-lock · G.3 Final test · G.4 On the grinder</div>
+    <div><b><a href="#H">H · Using your feeder</a></b>H.1 Daily use · H.2 Charging · H.3 Changing settings · H.4 Troubleshooting · H.5 Cleaning</div>
+    <div><b><a href="#X">Appendix</a></b>Full wire list · Circuit diagram · Parts list with links</div>
+  </div>
+  <div class="cols" style="margin-top:16px;grid-template-columns:1.2fr 0.8fr">
+    <div>
+      <h3>How the feeder works</h3>
+      <ol>
+        <li>You pour beans into the top of the <b>main body</b> (the hopper).</li>
+        <li>A small motor under the hopper floor slowly turns the <b>disk</b>.</li>
+        <li>Each of the disk's five notches picks up a bean or two and carries them to the <b>drop hole</b>.</li>
+        <li>The beans fall through the <b>bottom cover</b> and the tube in the <b>electronics base</b> straight into the grinder.</li>
+        <li>The base holds the electronics: the <b>battery</b>, its <b>charger</b>, a <b>boost board</b> that makes 5 V, the <b>Arduino Nano</b> (the "brain" that runs the motor), the <b>motor driver</b>, the <b>on/off button</b> and a <b>USB-C</b> charging port.</li>
+      </ol>
+      <p>You will print 4 parts, load the code onto the Nano, solder 19 wires on the table, test everything, then put it all together.</p>
+    </div>
+    <figure><img src="img/exploded_a.png" alt="Body and base pulled apart" style="max-height:4.3in"></figure>
+  </div>
+</section>
+
+<!-- ======================= 0 BEFORE YOU START ======================= -->
+<section class="sheet" id="zero">
+  <h2><span class="letter">0</span>Before you start</h2>
+
+  <div class="cols">
+    <div>
+      <div class="step" id="s0-1" style="border-top:0;margin-top:6px;padding-top:0">
+        <div class="step-h"><span class="code">0.1</span><h3>How this guide works</h3></div>
+        <ul>
+          <li>Do the steps <b>in order</b>. Each one has a code (for example <b>C.4</b>), a grey <b>You need</b> list, numbered actions and a green <b>Check</b>. Don't move on until the check passes.</li>
+          <li><span style="color:var(--warn);font-weight:700">Red boxes</span> are safety warnings. <span style="color:var(--tip);font-weight:700">Blue boxes</span> are tips.</li>
+          <li>Pictures come from the 3D model. Your boards may look slightly different: <b>always trust the printed labels on your boards.</b></li>
+          <li>"Front" means the side with the button. "Left" and "right" are as seen from the front, looking down into the base.</li>
+        </ul>
+      </div>
+      <div class="step" id="s0-2">
+        <div class="step-h"><span class="code">0.2</span><h3>Safety</h3></div>
+        <div class="box warn"><b class="t">Battery</b>
+          Never let the battery's two wires, or the two metal contacts in its plug, touch each other. Don't bend, puncture or crush it. If it ever swells, gets hot while idle or smells, stop using it and take it to a battery recycling point.
+          <b>Keep the battery unplugged whenever you solder.</b></div>
+        <div class="box warn"><b class="t">Soldering iron</b>
+          The tip is about 350 °C. Always put it back in its stand, work on a heat-proof surface (a ceramic tile works), keep the room ventilated, and wash your hands after handling solder. Wear glasses when cutting wire: the ends fly.</div>
+        <div class="box warn"><b class="t">The 5 V setting</b>
+          The boost board must be set to 5.0 V (step C.5) <b>before</b> anything is connected to its output. Many come set to 12 V or more, which destroys the Nano.</div>
+      </div>
+    </div>
+    <div>
+      <div class="step" id="s0-3" style="border-top:0;margin-top:6px;padding-top:0">
+        <div class="step-h"><span class="code">0.3</span><h3>Words used in this guide</h3></div>
+        <table>
+          <tr><th>Word</th><th>Meaning</th></tr>
+          <tr><td>Board</td><td>One of the small green or blue circuit boards (also called a PCB or module).</td></tr>
+          <tr><td>Pad</td><td>A small metal square or ring on a board where you solder a wire. Most have a hole in the middle.</td></tr>
+          <tr><td>Pin</td><td>A metal post sticking out of a board. The ULN2003 motor driver has pins.</td></tr>
+          <tr><td>Solder</td><td>A soft metal you melt with the iron to join a wire to a pad. "To solder" = to make that joint.</td></tr>
+          <tr><td>Tinning</td><td>Coating a wire end (or the iron tip) with a thin layer of solder first. Joints are much easier after tinning.</td></tr>
+          <tr><td>JST plug, pigtail pair</td><td>Small white 2-pin plugs. A pigtail pair is two halves that click together, each with two short wires. You use them so the battery and the USB-C jack can be unplugged.</td></tr>
+          <tr><td>Heat-shrink</td><td>Plastic tube that shrinks tight when heated. It covers bare metal so nothing touches by accident. Electrical tape also works.</td></tr>
+          <tr><td>+ and − (polarity)</td><td>Power has a positive side (+, usually red) and a negative side (−, usually black). Swapping them can destroy parts.</td></tr>
+          <tr><td>GND</td><td>"Ground": the negative (−) side of the circuit.</td></tr>
+          <tr><td>Junction</td><td>A point where several wires meet. Here, the capacitor's two legs are the junctions for the 5 V side.</td></tr>
+          <tr><td>AWG</td><td>Wire thickness. Bigger number = thinner wire. 22–26 AWG is right for this build.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="step newpage" id="s0-4">
+    <div class="step-h"><span class="code">0.4</span><h3>Tools</h3></div>
+    <div class="cols">
+      <table>
+        <tr><th>Tool</th><th>What to get / why</th></tr>
+        <tr><td>Soldering iron with a stand</td><td>Temperature-adjustable, 40–80 W, small conical or chisel tip. You'll set it to 330–350 °C.</td></tr>
+        <tr><td>Solder</td><td>0.8 mm "rosin core". Leaded 60/40 or 63/37 is the easiest to learn with; lead-free works too (use 360–380 °C).</td></tr>
+        <tr><td>Flux pen (optional)</td><td>Makes solder flow onto old or dull pads.</td></tr>
+        <tr><td>Damp sponge or brass wool</td><td>To clean the iron tip. Usually comes with the stand.</td></tr>
+        <tr><td>Multimeter</td><td>Any basic digital one with DC volts, resistance (Ω) and a beep (continuity) mode. See 0.6.</td></tr>
+        <tr><td>Wire stripper + flush cutters</td><td>To cut wire and remove 5 mm of plastic from the ends.</td></tr>
+      </table>
+      <table>
+        <tr><th>Tool</th><th>What to get / why</th></tr>
+        <tr><td>Heat-shrink 2–3 mm + lighter or hot-air gun</td><td>To insulate joints. Electrical tape is fine instead.</td></tr>
+        <tr><td>"Helping hands", a small vise, or masking tape</td><td>To hold boards and wires still while you solder.</td></tr>
+        <tr><td>2 mm hex (Allen) key</td><td>For the two M2.5 motor screws.</td></tr>
+        <tr><td>Small flat screwdriver</td><td>To turn the adjuster screw on the boost board.</td></tr>
+        <tr><td>Pliers</td><td>Removing print supports, holding nuts.</td></tr>
+        <tr><td>Computer + USB-C <b>data</b> cable</td><td>To load the code onto the Nano. Some USB-C cables only charge: if one doesn't work, try another.</td></tr>
+        <tr><td>Phone charger + USB-A to USB-C cable</td><td>For charging and testing. The cable with a big rectangular plug at the charger end works with every board in this build.</td></tr>
+        <tr><td>Masking tape + marker</td><td>To label wires with their numbers.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="step" id="s0-5">
+    <div class="step-h"><span class="code">0.5</span><h3>Parts checklist</h3></div>
+    <div class="cols">
+      <div>
+        <p><b>From the AliExpress order</b> (links in the <a href="#X">appendix</a>):</p>
+        <table>
+          <tr><th>Qty</th><th>Part</th></tr>
+          <tr><td class="n">1</td><td>LiPo battery 103450, 3.7 V 2000 mAh, with JST-PH plug</td></tr>
+          <tr><td class="n">1</td><td>TP4056 USB-C charger board with protection (one from the pack)</td></tr>
+          <tr><td class="n">1</td><td>MT3608 boost board</td></tr>
+          <tr><td class="n">1</td><td>Arduino Nano, USB-C, pins not soldered</td></tr>
+          <tr><td class="n">1</td><td>28BYJ-48 5 V stepper motor + ULN2003 driver board</td></tr>
+          <tr><td class="n">1</td><td>Waterproof USB-C jack, 6-wire version, with nut and cap</td></tr>
+          <tr><td class="n">1</td><td>12 mm latching button with LED ring (3–6 V) and its wire socket</td></tr>
+          <tr><td class="n">2</td><td>JST-PH 2-pin pigtail pairs (from the pack of 5)</td></tr>
+          <tr><td class="n">1</td><td>470 µF 16 V capacitor (from the pack)</td></tr>
+        </table>
+      </div>
+      <div>
+        <p><b>Also needed</b> (hardware or electronics store):</p>
+        <table>
+          <tr><th>Qty</th><th>Part</th></tr>
+          <tr><td class="n">2 + 2</td><td><b>M2.5 × 8 mm</b> socket-head (Allen) screws and M2.5 nuts, for the motor. They fit the printed recesses as they are. M3 screws are too big there (see E.2).</td></tr>
+          <tr><td class="n">~1 m</td><td>Thin stranded wire, 22–26 AWG, ideally in several colours. <b>No wire?</b> Use the 3 spare JST pigtail pairs: cut their plugs off and you have 12 short red and black wires.</td></tr>
+          <tr><td class="n">—</td><td>Heat-shrink 2–3 mm, or electrical tape</td></tr>
+          <tr><td class="n">2</td><td><i>Optional:</i> 100 kΩ resistors, for the low-battery stop (C.11)</td></tr>
+          <tr><td class="n">2</td><td><i>Only if needed:</i> 5.1 kΩ resistors (C.2)</td></tr>
+        </table>
+        <p><b>Printed:</b> Main Body, Bottom Cover, Electronics Base and Disk (section A).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step newpage" id="s0-6">
+    <div class="step-h"><span class="code">0.6</span><h3>Multimeter basics</h3><span class="time">5 min to learn</span></div>
+    <div class="cols narrowfig">
+      <div>
+        <ol>
+          <li>Plug the <b>black lead into COM</b> and the <b>red lead into VΩmA</b>. Never use the 10A socket in this build.</li>
+          <li><b>Voltage</b> (is there power, and how much?): turn the dial to <b>V with a straight line</b> (DC volts), range 20. Touch black to −, red to +. A minus sign in front of the number means the probes are the other way round, which tells you which wire is +.</li>
+          <li><b>Resistance</b> (Ω): dial to Ω, range 20k. Touch the two points. "1" or "OL" means "not connected". Only measure resistance with the power off.</li>
+          <li><b>Beep test</b> (are two points connected?): dial to the speaker or diode symbol. Touch the probes together and it beeps. Now it beeps whenever the two points you touch are connected.</li>
+        </ol>
+        <div class="box tip"><b class="t">Practice now</b>Put the meter on the beep test and touch both ends of one wire: it beeps. Touch two different wires: silence.</div>
+      </div>
+      <figure><img src="img/multimeter.png" alt="Multimeter settings"></figure>
+    </div>
+  </div>
+
+  <div class="step" id="s0-7">
+    <div class="step-h"><span class="code">0.7</span><h3>Soldering basics</h3><span class="time">15 min of practice</span></div>
+    <figure><img src="img/solder_basics.png" alt="Four soldering steps"></figure>
+    <div class="cols" style="margin-top:8px">
+      <ol>
+        <li>Heat the iron to <b>330–350 °C</b> (lead-free solder: 360–380 °C). Wipe the tip on the damp sponge, then melt a little solder onto it so the tip is shiny.</li>
+        <li><b>Strip</b> 5 mm of plastic off the wire and twist the copper strands together.</li>
+        <li><b>Tin</b> the wire: hold the iron under the copper for 1–2 s and feed solder onto the copper (not onto the iron) until it is coated.</li>
+        <li><b>Join</b>: hold the wire on the pad (or push it through the pad's hole), touch the iron to both for 2–3 s, then add a little solder. Remove the solder, then the iron. Don't move the wire for 5 s.</li>
+      </ol>
+      <div>
+        <div class="box check"><b class="t">A good joint</b>is shiny and shaped like a small volcano around the wire. A ball sitting on top, or a dull grainy joint, needs re-heating with a little fresh solder.</div>
+        <div class="box tip"><b class="t">Tips</b>Practise 3–4 joints on scrap wire first. Tape the board to the table so it can't move. <b>Slide heat-shrink onto the wire before you solder</b>: you can't add it afterwards. Never hold the iron on one pad longer than 5 s, or the pad can come off.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= A PRINT ======================= -->
+<section class="sheet" id="A">
+  <h2><span class="letter">A</span>Print the parts</h2>
+  <p class="intro">About 4 hours of printing. If you printed the parts before, you only need to reprint parts that changed. The disk didn't change, so you can reuse yours.</p>
+
+  <div class="step" id="A1">
+    <div class="step-h"><span class="code">A.1</span><h3>Print the parts</h3><span class="time">4 h 15 min (printer)</span></div>
+    <div class="cols narrowfig">
+      <div>
+        <div class="box need"><b class="t">You need</b>The printer, at least 160 g of PLA, and the file <code>print/Coffee_Bean_Slow_Feeder_P1S.3mf</code> from the project (download in B.2).</div>
+        <ol>
+          <li>Open the 3MF file in <b>Bambu Studio</b>. It is set up for a <b>P1S</b>, 0.4 mm nozzle, 0.20 mm layers, Bambu PLA Basic, and the smooth PEI (High Temp) plate.</li>
+          <li>Already have a disk? Click <b>04_Disk</b> in the object list and press <kbd>Delete</kbd>.</li>
+          <li>In <b>Project Filaments</b>, pick the AMS slot with your PLA. If more than one filament is listed, make every part use the same one.</li>
+          <li>Click <b>Slice plate</b>: about 4 h 15 min and 155 g.</li>
+          <li>Click <b>Print plate</b>, choose your printer and start.</li>
+        </ol>
+        <div class="box tip"><b class="t">Another printer?</b>Use the STL files in <code>stl/</code>, as they are (already flat side down): 0.2 mm layers, 2–3 walls, 15 % infill. Tree supports <b>on build plate only</b> for the main body and the electronics base; no supports for the cover and the disk.</div>
+        <div class="box check"><b class="t">Check</b>All parts finished, with no loose or missing layers.</div>
+      </div>
+      <figure><img src="img/printed_parts.png" alt="Printed parts"></figure>
+    </div>
+  </div>
+
+  <div class="step" id="A2">
+    <div class="step-h"><span class="code">A.2</span><h3>Remove the supports</h3><span class="time">20 min</span></div>
+    <div class="cols narrowfig">
+      <div>
+        <div class="box need"><b class="t">You need</b>Pliers, flush cutters, the printed parts.</div>
+        <ol>
+          <li><b>Main body:</b> the supports are inside, under the sloped floor and in the bean chute. Reach in from the bottom with pliers, wiggle each piece and pull it out.</li>
+          <li><b>Electronics base:</b> turn it upside down and pull the supports out of the ring-shaped groove on the underside.</li>
+          <li>Snip off any thin strings with the flush cutters.</li>
+        </ol>
+        <div class="box check"><b class="t">Check</b>Drop a coffee bean into the round hole in the hopper floor (picture). It must fall straight out of the bottom of the body without catching.</div>
+      </div>
+      <figure><img src="img/hopper_no_disk_a.png" alt="Hopper floor"></figure>
+    </div>
+  </div>
+
+  <div class="step" id="A3">
+    <div class="step-h"><span class="code">A.3</span><h3>Test the fits</h3><span class="time">10 min</span></div>
+    <ol>
+      <li>Push the bottom cover up into the body, tall wall first (it fits only one way), until both side arms click. Pull it out again with a finger in its round hole. The cover is explained in E.5.</li>
+      <li>Twist the empty base onto the body, as described in G.2, then twist it off again.</li>
+      <li>Set the empty base on your grinder: it should sit just like the original hopper.</li>
+    </ol>
+    <div class="box check"><b class="t">Check</b>Everything goes together without forcing. If something is very tight, scrape the contact surfaces lightly with a craft knife.</div>
+  </div>
+</section>
+
+<!-- ======================= B CODE ======================= -->
+<section class="sheet" id="B">
+  <h2><span class="letter">B</span>Check the parts and load the code</h2>
+  <p class="intro">Before any soldering, make sure the battery is good and the Nano works.</p>
+
+  <div class="step" id="B1">
+    <div class="step-h"><span class="code">B.1</span><h3>Check the battery and its plug</h3><span class="time">10 min</span></div>
+    <div class="cols narrowfig">
+      <div>
+        <div class="box need"><b class="t">You need</b>The battery, one JST pigtail pair, wire stripper, multimeter.</div>
+        <ol>
+          <li>Pull one pigtail pair apart. Find the half that plugs into the battery's plug. <b>This half is J1</b>, the battery socket.</li>
+          <li>Strip 5 mm off the end of each of J1's two wires. <b>Keep the bare ends apart.</b></li>
+          <li>Set the multimeter to DC volts, 20 V.</li>
+          <li>Plug the battery into J1. Touch the red probe to J1's red wire and the black probe to its black wire.</li>
+          <li>Read the display. If the number has a <b>minus sign</b>, the colours are swapped: J1's <b>black</b> wire is the + one. Mark the + wire with tape.</li>
+          <li>Unplug the battery.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box check"><b class="t">Check</b>The meter shows 3.6 to 4.2 (volts). You know which J1 wire is +.</div>
+        <div class="box warn"><b class="t">Odd readings</b>0 V: the battery's protection may be "asleep"; it wakes the first time you charge (D.2). Between 0.1 and 3.0 V: don't use the battery; contact the seller.</div>
+        <div class="box tip"><b class="t">Why measure?</b>Cheap batteries sometimes have the plug wired the other way round. Getting + and − wrong can destroy the charger board.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="B2">
+    <div class="step-h"><span class="code">B.2</span><h3>Install the Arduino IDE and download the project</h3><span class="time">10 min</span></div>
+    <ol>
+      <li>Go to <a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a> and download <b>Arduino IDE 2</b> for your computer. On a Mac, open the downloaded file and drag Arduino IDE into Applications.</li>
+      <li>Download this project: on <a href="https://github.com/jovit/coffee-bean-slow-feeder">github.com/jovit/coffee-bean-slow-feeder</a>, click the green <b>Code</b> button, then <b>Download ZIP</b>. Double-click the ZIP to unpack it.</li>
+    </ol>
+  </div>
+
+  <div class="step" id="B3">
+    <div class="step-h"><span class="code">B.3</span><h3>Upload the code to the Nano</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <div>
+        <div class="box need"><b class="t">You need</b>The Nano, a USB-C data cable, the computer.</div>
+        <ol>
+          <li>In the unpacked folder, open <code>firmware</code> → <code>coffee_feeder</code> and double-click <code>coffee_feeder.ino</code>. The Arduino IDE opens with the code.</li>
+          <li>Plug the Nano into the computer.</li>
+          <li>Menu <b>Tools → Board → Arduino AVR Boards → Arduino Nano</b>.</li>
+          <li>Menu <b>Tools → Processor → ATmega328P</b>.</li>
+          <li>Menu <b>Tools → Port</b>: choose the one with <b>usbserial</b> in its name (Windows: COM3 or higher).</li>
+          <li>Click the round <b>Upload</b> button (arrow pointing right, top-left). Wait for <b>Done uploading</b> at the bottom.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box check"><b class="t">Check</b>"Done uploading", and about half a second later the Nano's small <b>L</b> light comes on and stays on. That means the code is running (it is trying to turn the motor).</div>
+        <div class="box tip"><b class="t">If it fails</b>
+          <b>"not in sync" or "programmer is not responding":</b> choose <b>Tools → Processor → ATmega328P (Old Bootloader)</b> and upload again.<br>
+          <b>No usbserial port:</b> try another cable (many only charge). On Windows, install the CH340 driver.</div>
+        <p>Unplug the Nano when done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= C SOLDER ======================= -->
+<section class="sheet" id="C">
+  <h2><span class="letter">C</span>Solder the electronics (on the table)</h2>
+  <p class="intro">All 19 wires are soldered on the table, <b>before</b> anything goes into the base: once the boards are in their slots you can't reach the pads. <b>Keep the battery unplugged</b> unless a step tells you otherwise.</p>
+
+  <div class="step" id="C1">
+    <div class="step-h"><span class="code">C.1</span><h3>Dry fit and plan</h3><span class="time">20 min</span></div>
+    <div class="cols narrowfig">
+      <div>
+        <div class="box need"><b class="t">You need</b>The empty electronics base, all bare boards, the map on the right.</div>
+        <ol>
+          <li>Slide each bare board down into its slots, as shown on the map, to see which way it faces. The boards' side edges slide in the slots.</li>
+          <li>Look at where the pads you'll use end up (see the wiring pictures in C.4 to C.10).</li>
+          <li>Take the boards out again.</li>
+        </ol>
+        <p><b>Which side of each board the wires go on</b> (there's not much space):</p>
+        <table>
+          <tr><th>Board</th><th>Wires on this side</th></tr>
+          <tr><td>Charger (TP4056)</td><td>The parts side. Trim any wire ends sticking out of the back flush: only 1.5 mm of space behind it.</td></tr>
+          <tr><td>Boost (MT3608)</td><td>The side <b>without</b> parts: its parts side almost touches the battery cradle.</td></tr>
+          <tr><td>Nano</td><td>The side <b>without</b> the USB-C connector (toward the middle of the base).</td></tr>
+          <tr><td>Motor driver (ULN2003)</td><td>Solder onto its pins, near their tips.</td></tr>
+        </table>
+        <div class="box tip"><b class="t">Rules for every wire</b>Cut wires 8–10 cm long, strip 5 mm at each end and tin them. Lead every wire along its board and upward: <b>nothing may stick out past a board's side edges</b>, which slide into the slots. Keep joints small. Label each wire with its number on a tape flag.</div>
+      </div>
+      <figure><img src="img/base_layout.png" alt="Map of the base"><figcaption>The base from above. Front (button) at the bottom.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="step" id="C2">
+    <div class="step-h"><span class="code">C.2</span><h3>Prepare the USB-C jack</h3><span class="time">20 min</span></div>
+    <div class="cols">
+      <div>
+        <div class="box need"><b class="t">You need</b>The USB-C jack (6 wires), one JST pigtail pair, multimeter, heat-shrink or tape. 5.1 kΩ resistors only if step 5 needs them.</div>
+        <ol>
+          <li>Unscrew the jack's nut and keep it with the rubber cap. Cut off the white plug at the end of the jack's wires, keeping the wires as long as possible.</li>
+          <li>Strip all six wire ends by 5 mm.</li>
+          <li><b>Red</b> (+5 V) and <b>black</b> (ground) are the charging wires.</li>
+          <li>Set the meter to Ω, 20k. Measure from each of the other four wires to black. If two of them read about <b>5.1</b>, those are the "CC" wires and the jack is ready for USB-C chargers.</li>
+          <li>If none reads about 5.1, the simplest fix is to always charge with a <b>USB-A to USB-C</b> cable: it works without those resistors. (To make USB-C-to-C cables work too, solder a 5.1 kΩ resistor from each CC wire to black. You need the seller's colour chart to know which two wires are CC.)</li>
+        </ol>
+      </div>
+      <div>
+        <ol start="6">
+          <li>Cut the four extra wires short and cover each end with heat-shrink or tape, so they can never touch anything.</li>
+          <li>Take a new pigtail pair. Solder the jack's red wire to the red wire of one half, and black to black. Cover both joints with heat-shrink (slide it on first).</li>
+          <li>The other half of this pair is <b>J3</b>. You'll solder it to the charger in C.4 (wires 3 and 4).</li>
+        </ol>
+        <div class="box check"><b class="t">Check</b>Click the two halves together. With the beep test, the jack's red wire beeps with J3's red wire, and black with black.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="C3">
+    <div class="step-h"><span class="code">C.3</span><h3>Find the button's wires</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <div>
+        <div class="box need"><b class="t">You need</b>The button and its plug-on wire socket, multimeter, masking tape.</div>
+        <ol>
+          <li>Push the socket onto the back of the button.</li>
+          <li>Set the meter to the beep test.</li>
+          <li>With the button <b>out</b> (not pressed in), touch the probes to pairs of wire ends until it beeps. That pair is <b>C and NC</b>.</li>
+          <li>Press the button so it clicks and stays in. Find the pair that beeps now: <b>C and NO</b>.</li>
+          <li>The wire that is in both pairs is <b>C</b>. Label <b>C</b> and <b>NO</b>. NC is not used: cover its end with tape.</li>
+          <li>The two remaining wires are <b>LED+</b> and <b>LED−</b> (often red is LED+). Label them.</li>
+          <li>Press the button again so it pops out.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box check"><b class="t">Check</b>Button in: C and NO beep. Button out: C and NO are silent.</div>
+        <div class="box tip"><b class="t">Not sure which LED wire is +?</b>Guess. If the light ring stays dark in D.1, swap those two wires; LEDs don't mind being connected backwards for a moment at 5 V.</div>
+        <div class="box tip"><b class="t">No pair beeps with the button out?</b>Your button has no NC contact. Then the two wires that beep with the button in are C and NO, and it doesn't matter which is which.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="C4">
+    <div class="step-h"><span class="code">C.4</span><h3>Battery side: wires 1 to 7</h3><span class="time">40 min</span></div>
+    <div class="cols">
+      <table>
+        <tr><th>Wire</th><th>From</th><th>To</th><th>Notes</th></tr>
+        <tr><td class="n"><span class="wire w-red">1</span></td><td>J1, the wire that measured <b>+</b> (B.1)</td><td>Charger <b>B+</b></td><td rowspan="2">Charger pads B+, B−, OUT+, OUT− are at the end <b>opposite</b> its USB-C.</td></tr>
+        <tr><td class="n"><span class="wire w-black">2</span></td><td>J1, the other wire</td><td>Charger <b>B−</b></td></tr>
+        <tr><td class="n"><span class="wire w-red">3</span></td><td>J3 red</td><td>Charger <b>+</b> (IN+)</td><td rowspan="2">The two pads marked + and − <b>next to</b> the charger's USB-C.</td></tr>
+        <tr><td class="n"><span class="wire w-black">4</span></td><td>J3 black</td><td>Charger <b>−</b> (IN−)</td></tr>
+        <tr><td class="n"><span class="wire w-grey">5</span></td><td>Button <b>C</b></td><td>Charger <b>OUT+</b></td><td>Use the button socket's own C wire; cut it to length.</td></tr>
+        <tr><td class="n"><span class="wire w-grey">6</span></td><td>Button <b>NO</b></td><td>Boost <b>VIN+</b></td><td>The button socket's own NO wire.</td></tr>
+        <tr><td class="n"><span class="wire w-black">7</span></td><td>Charger <b>OUT−</b></td><td>Boost <b>VIN−</b></td><td>A new black wire.</td></tr>
+      </table>
+      <div>
+        <div class="box warn"><b class="t">Important</b>Only the battery connects to <b>B−</b>. Everything else takes its ground from <b>OUT−</b>, so the charger can protect the battery.</div>
+        <div class="box check"><b class="t">Check</b>Tug each wire gently: nothing comes loose. No bare copper touches a neighbouring pad.</div>
+      </div>
+    </div>
+  </div>
+
+    <div class="step newpage figpage" id="C4b">
+    <div class="step-h"><span class="code">C.4</span><h3>Battery side: the picture</h3></div>
+    <figure><img src="img/wiring_part1_battery.png" alt="Wiring part 1"></figure>
+  </div>
+
+  <div class="step" id="C5">
+    <div class="step-h"><span class="code">C.5</span><h3>Set the boost board to 5.0 V</h3><span class="time">15 min</span></div>
+    <div class="cols">
+      <div>
+        <div class="box need"><b class="t">You need</b>The wired battery side (C.4), the battery, multimeter, small flat screwdriver, a USB-C phone charger.</div>
+        <ol>
+          <li>Plug the battery into J1.</li>
+          <li>Press the button so it stays <b>in</b> (on).</li>
+          <li>Set the meter to DC volts, 20 V. Touch black to the boost board's <b>VOUT−</b> and red to <b>VOUT+</b>.</li>
+          <li>It reads 0? The battery's protection is asleep: plug a phone charger with a <b>USB-A to USB-C</b> cable into the <b>charger board's own</b> USB-C socket for a second, unplug it, and measure again.</li>
+          <li>Slowly turn the small brass screw on the side of the blue adjuster while watching the meter. Counter-clockwise usually raises the voltage. It can take 10–20 turns before anything changes.</li>
+          <li>Stop at <b>5.0 V</b> (4.95 to 5.10 is fine).</li>
+          <li>Press the button again (off) and unplug the battery.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box warn"><b class="t">Don't skip this</b>Don't continue until the meter reads 5.0 V. A higher voltage destroys the Nano the moment it's connected.</div>
+        <div class="box check"><b class="t">Check</b>5.0 V with the button in, 0 V with the button out.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step stack" id="C6">
+    <div class="step-h"><span class="code">C.6</span><h3>Wires 8 and 9: boost board → capacitor</h3><span class="time">15 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Cut both capacitor legs to about 10 mm. The <b>long leg is +</b>. The stripe on the body marks the <b>− leg</b>.</li>
+        <li>Bend the legs apart so they point away from each other and can't touch.</li>
+        <li>Wire <span class="wire w-red">8</span>: boost <b>VOUT+</b> → capacitor <b>+</b> leg. Wire <span class="wire w-black">9</span>: <b>VOUT−</b> → <b>−</b> leg.</li>
+      </ol>
+      <div class="box tip"><b class="t">The capacitor is your junction</b>Four red wires will meet on its + leg and four black wires on its − leg (steps C.6 to C.9). Twist each new wire's end around the leg, then solder. Insulate the legs only at the end (C.9).</div>
+    </div>
+    <figure><img src="img/wire_08_09.png" alt="Wires 8 and 9"></figure>
+  </div>
+
+  <div class="step stack newpage" id="C7">
+    <div class="step-h"><span class="code">C.7</span><h3>Wires 10 and 11: capacitor → Nano</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Wire <span class="wire w-red">10</span>: capacitor <b>+</b> leg → Nano <b>5V</b>.</li>
+        <li>Wire <span class="wire w-black">11</span>: capacitor <b>−</b> leg → Nano <b>GND</b>, the pad between RST and VIN on the same edge.</li>
+      </ol>
+      <div class="box tip"><b class="t">On the Nano</b>Push the wire through the pad's hole from the side <b>without</b> the USB-C connector and solder it on the other side. Then bend the wire up along the board.</div>
+    </div>
+    <figure><img src="img/wire_10_11.png" alt="Wires 10 and 11"></figure>
+  </div>
+
+  <div class="step stack newpage" id="C8">
+    <div class="step-h"><span class="code">C.8</span><h3>Wires 12 and 13: capacitor → motor driver power</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Find the two power pins on the ULN2003, marked <b>− +</b> and "5–12V", next to a small black jumper. <b>Leave the jumper on.</b></li>
+        <li>Wire <span class="wire w-red">12</span>: capacitor <b>+</b> leg → ULN2003 <b>+</b> pin. Wire <span class="wire w-black">13</span>: <b>−</b> leg → <b>−</b> pin.</li>
+      </ol>
+      <div class="box tip"><b class="t">Soldering to a pin</b>Wrap the tinned wire end once around the pin near its tip, then solder.</div>
+    </div>
+    <figure><img src="img/wire_12_13.png" alt="Wires 12 and 13"></figure>
+  </div>
+
+  <div class="step stack newpage" id="C9">
+    <div class="step-h"><span class="code">C.9</span><h3>Wires 14 and 15: button light → capacitor</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Wire <span class="wire w-red">14</span>: the button socket's <b>LED+</b> wire → capacitor <b>+</b> leg.</li>
+        <li>Wire <span class="wire w-black">15</span>: the <b>LED−</b> wire → capacitor <b>−</b> leg.</li>
+        <li>Each leg now holds four wires. Check that every one is soldered, then <b>wrap each leg's joint with electrical tape</b> so the two legs can never touch.</li>
+      </ol>
+      <div class="box check"><b class="t">Check</b>On the + leg: wires 8, 10, 12 and 14. On the − leg: wires 9, 11, 13 and 15.</div>
+    </div>
+    <figure><img src="img/wire_14_15.png" alt="Wires 14 and 15"></figure>
+  </div>
+
+  <div class="step stack newpage" id="C10">
+    <div class="step-h"><span class="code">C.10</span><h3>Wires 16 to 19: Nano → motor driver inputs</h3><span class="time">20 min</span></div>
+    <div class="cols">
+      <table>
+        <tr><th>Wire</th><th>From Nano</th><th>To ULN2003</th></tr>
+        <tr><td class="n"><span class="wire w-orange">16</span></td><td><b>A1</b></td><td><b>IN1</b></td></tr>
+        <tr><td class="n"><span class="wire w-yellow">17</span></td><td><b>A2</b></td><td><b>IN2</b></td></tr>
+        <tr><td class="n"><span class="wire w-green">18</span></td><td><b>A3</b></td><td><b>IN3</b></td></tr>
+        <tr><td class="n"><span class="wire w-blue">19</span></td><td><b>A4</b></td><td><b>IN4</b></td></tr>
+      </table>
+      <div>
+        <div class="box warn"><b class="t">The order matters</b>Mixed-up wires make the motor buzz instead of turning. If all your wires are the same colour, label all eight ends first.</div>
+        <div class="box tip"><b class="t">Why A1–A4?</b>In the base, the Nano's other row of pads (D2–D12) sits down between the floor rails, where no wire fits.</div>
+      </div>
+    </div>
+    <figure><img src="img/wire_16_19.png" alt="Wires 16 to 19"></figure>
+  </div>
+
+  <div class="step newpage" id="C11">
+    <div class="step-h"><span class="code">C.11</span><h3>Optional: low-battery stop</h3><span class="time">15 min</span></div>
+    <p>Skip this on your first build. It makes the feeder stop at 3.3 V and "wiggle" the disk three times to tell you to charge. Without it, the battery's own protection still cuts off when it's empty; the early stop is just gentler on the battery.</p>
+    <ol>
+      <li>Solder one 100 kΩ resistor (<b>R1</b>) from the boost board's <b>VIN+</b> to the Nano's <b>A0</b> pad.</li>
+      <li>Solder the other 100 kΩ resistor (<b>R2</b>) from <b>A0</b> to the capacitor's <b>−</b> leg.</li>
+      <li>Cover the resistor legs with heat-shrink.</li>
+      <li>In the code, change <code>BATTERY_CHECK = false</code> to <code>true</code> and upload again (H.3).</li>
+    </ol>
+  </div>
+
+  <div class="step" id="C12">
+    <div class="step-h"><span class="code">C.12</span><h3>Inspect your work</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Look at every joint: shiny, no balls, no strands of copper sticking out.</li>
+        <li>Check that no bare metal can touch other metal. Add tape where unsure.</li>
+        <li>Battery still unplugged: put the meter on the beep test and touch the capacitor's two legs. A short chirp is fine (the capacitor charging up); a <b>continuous beep means a short circuit</b>. Find it before going on.</li>
+        <li>Also beep-test J1's two pins: silence.</li>
+      </ol>
+      <div class="box check"><b class="t">Check</b>Every wire from the list in the <a href="#X">appendix</a> is in place, and there's no short circuit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= D TEST ======================= -->
+<section class="sheet" id="D">
+  <h2><span class="letter">D</span>Test on the table</h2>
+
+  <div class="step" id="D1">
+    <div class="step-h"><span class="code">D.1</span><h3>First power-on</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Plug the motor's white plug into the ULN2003's white socket. It only fits one way.</li>
+          <li>Plug the battery into J1.</li>
+          <li>Press the button so it stays in.</li>
+        </ol>
+        <div class="box check"><b class="t">You should see</b>The light ring turns on. About half a second later the motor shaft starts turning slowly (about 12 turns per minute), and the four small lights on the ULN2003 flicker.</div>
+        <ol start="4">
+          <li>Press the button again: everything stops.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box warn"><b class="t">Something smells, smokes or gets hot?</b>Unplug the battery immediately and check the wiring against the appendix.</div>
+        <div class="box tip"><b class="t">Nothing happens?</b>See <a href="#H4">H.4 Troubleshooting</a>. The most common causes: the battery protection is asleep (charge for a second, D.2), or the button's C and NO wires are mixed up with NC.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="D2">
+    <div class="step-h"><span class="code">D.2</span><h3>Charging test</h3><span class="time">5 min</span></div>
+    <ol>
+      <li>Button <b>out</b> (off). Click the USB-C jack's plug into J3.</li>
+      <li>Plug a USB-C charger into the jack.</li>
+      <li>The charger board's <b>red</b> light turns on: it's charging. It changes to <b>blue</b> (or green) when the battery is full.</li>
+      <li>Unplug the charger.</li>
+    </ol>
+    <div class="box tip"><b class="t">No light with a USB-C-to-C cable?</b>Your jack needs the CC resistors (C.2). A USB-A-to-C cable works meanwhile. Now is a good time to charge the battery fully (about 2½ hours), staying nearby.</div>
+  </div>
+</section>
+
+<!-- ======================= E BODY ======================= -->
+<section class="sheet" id="E">
+  <h2><span class="letter">E</span>Build the body</h2>
+
+  <div class="step compact" id="E1">
+    <div class="step-h"><span class="code">E.1</span><h3>Fit the motor</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <div>
+        <div class="box need"><b class="t">You need</b>The main body and the motor (unplugged from the ULN2003).</div>
+        <ol>
+          <li>Turn the body upside down.</li>
+          <li>Hold the motor with its shaft pointing into the body. Turn it until the shaft lines up with the round hole in the floor and the motor's two ears line up with the two screw holes.</li>
+          <li>Push it in until the round boss around the shaft sits in the floor hole and both ears lie flat against the underside of the floor.</li>
+        </ol>
+        <div class="box tip"><b class="t">It fits only one way</b>The shaft is off-centre on this motor, so in any other position the ears won't line up.</div>
+      </div>
+      <figure><img src="img/motor_from_below_a.png" alt="Motor from below"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="E2">
+    <div class="step-h"><span class="code">E.2</span><h3>Screw the motor in</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <div>
+        <div class="box need"><b class="t">You need</b>2 × M2.5 × 8 socket-head screws, 2 × M2.5 nuts, 2 mm hex key, pliers.</div>
+        <ol>
+          <li>Keep holding the motor in place. From inside the hopper (the top), push a screw down through each recessed hole and through the motor's ear.</li>
+          <li>From below, hold a nut on each screw and tighten the screw with the hex key until snug. Don't over-tighten.</li>
+          <li>Run a fingertip over the floor: the screw heads must sit <b>below</b> the floor surface. The disk slides directly on the floor, so nothing may stick out.</li>
+        </ol>
+        <div class="box tip"><b class="t">Only have M3 screws?</b>Standard M3 socket heads (5.5 mm wide, 3 mm tall) don't fit below the floor. A low M3 head can work: pan or button head, at most 2.5 mm tall. Widen each recess by turning a 6 mm drill bit in it by hand.</div>
+      </div>
+      <figure><img src="img/hopper_no_disk_a.png" alt="Screw recesses"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="E3">
+    <div class="step-h"><span class="code">E.3</span><h3>Fit the disk</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Look at the disk: the edges of its five round notches are bevelled (sloped) on one side only. <b>That side faces up.</b></li>
+          <li>Slide the disk onto the shaft, lining up the flat sides of its hole with the flats on the shaft. Push it down until it stops.</li>
+          <li>Turn the disk slowly by hand for a full turn. It feels stiff because of the motor's gears; that's normal.</li>
+        </ol>
+        <div class="box check"><b class="t">Check</b>The disk turns evenly all the way round, with no catching or clicking. If it catches, check the screw heads (E.2).</div>
+      </div>
+      <figure><img src="img/hopper_with_disk_a.png" alt="Disk fitted"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="E4">
+    <div class="step-h"><span class="code">E.4</span><h3>Thread the motor plug through the cover</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Hold the bottom cover under the body with its tall wall pointing up.</li>
+          <li>Push the motor's white plug down through the cover's <b>rectangular</b> hole, from the top side.</li>
+          <li>Pull the cable through until about 10 cm hangs out underneath. Coil the rest loosely beside the motor.</li>
+        </ol>
+      </div>
+      <figure><img src="img/cover_top_a.png" alt="Bottom cover, top side"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="E5">
+    <div class="step-h"><span class="code">E.5</span><h3>Click the cover in</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Line up the cover's tall wall with its slot inside the body.</li>
+          <li>Push the cover up until both side arms click.</li>
+          <li>Make sure the cable isn't pinched at the edge.</li>
+        </ol>
+        <div class="box tip"><b class="t">To remove it later</b>Hook a finger in the round bean hole and pull.</div>
+        <div class="box check"><b class="t">Check</b>The cover sits flat, and the motor plug hangs out of the rectangular hole.</div>
+      </div>
+      <figure><img src="img/cover_below_a.png" alt="Bottom cover, underside"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= F BASE ======================= -->
+<section class="sheet" id="F">
+  <h2><span class="letter">F</span>Put the electronics into the base</h2>
+  <p class="intro">All the boards are now joined by wires, so move them as one bundle and <b>never pull on a wire</b>. Keep the battery unplugged until F.8. The order matters: the charger goes in before the USB-C jack, because the jack covers its slots.</p>
+
+  <div class="step compact" id="F1">
+    <div class="step-h"><span class="code">F.1</span><h3>Button</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Unplug the socket from the button and unscrew the button's nut.</li>
+        <li>From <b>outside</b>, push the button into the front hole.</li>
+        <li>From inside, screw the nut on: finger-tight, then a quarter turn with pliers.</li>
+        <li>Plug the socket back onto the button.</li>
+      </ol>
+      <figure><img src="img/base_step1_a.png" alt="Button fitted"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="F2">
+    <div class="step-h"><span class="code">F.2</span><h3>Charger (TP4056)</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Slide the charger board down into the two slots at the <b>back</b> wall, parts facing the middle of the base.</li>
+        <li>Its own USB-C socket goes on the <b>right</b>, where it drops into a small pocket. It isn't used.</li>
+      </ol>
+      <figure><img src="img/base_step2_a.png" alt="Charger fitted"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="F3">
+    <div class="step-h"><span class="code">F.3</span><h3>USB-C jack</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>From <b>outside</b>, feed the jack's plug and wires through the back hole, then push the jack in after them. If the cap has a ring, it goes on the jack's thread, outside the wall.</li>
+          <li>From inside, slide the nut over the plug and wires and screw it onto the jack: finger-tight plus a quarter turn.</li>
+          <li>Click the jack's plug into J3.</li>
+        </ol>
+      </div>
+      <figure><img src="img/base_step3_a.png" alt="USB-C jack fitted"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="F4">
+    <div class="step-h"><span class="code">F.4</span><h3>Boost board (MT3608)</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Slide it into the two slots on the <b>left</b>, parts facing the battery cradle and the <b>VIN</b> end toward the back.</li>
+        <li>The wires run up its back, between the board and the wall.</li>
+      </ol>
+      <figure><img src="img/base_step4_a.png" alt="Boost board fitted"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="F5">
+    <div class="step-h"><span class="code">F.5</span><h3>Nano</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Slide the Nano into its slots to the right of the battery cradle: <b>USB-C toward the back</b>, the side with the USB-C facing the right wall.</li>
+        <li>Its bottom edge drops between two low rails on the floor.</li>
+      </ol>
+      <figure><img src="img/base_step5_a.png" alt="Nano fitted"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="F6">
+    <div class="step-h"><span class="code">F.6</span><h3>Motor driver (ULN2003)</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Slide it into the slots against the <b>right</b> wall: chip, lights and white motor socket facing the middle, its two power pins at the <b>bottom</b>.</li>
+        <li>Keep the space in front of the white socket free: the motor plug goes there in G.1.</li>
+      </ol>
+      <figure><img src="img/base_step6_a.png" alt="Motor driver fitted"></figure>
+    </div>
+  </div>
+
+  <div class="step" id="F7">
+    <div class="step-h"><span class="code">F.7</span><h3>Tidy the wires</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Tuck the wires and the capacitor into the free spaces: above the boost board, around the button, and above the Nano.</li>
+          <li>Keep everything at least <b>1 cm below the top edge</b> of the base: the body slides 1 cm into it.</li>
+          <li>Nothing may lie where the battery goes (the cradle) or on top of the ULN2003.</li>
+        </ol>
+        <div class="box check"><b class="t">Check</b>The battery cradle is empty and free, and no wire sticks up above the base's rim minus 1 cm.</div>
+      </div>
+      <figure><img src="img/base_layout.png" alt="Base map"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="F8">
+    <div class="step-h"><span class="code">F.8</span><h3>Battery</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <ol>
+        <li>Make sure the button is <b>out</b> (off).</li>
+        <li>Plug the battery into J1.</li>
+        <li>Lower the battery into its cradle, standing on its long edge, with its wire end toward the <b>back</b>.</li>
+      </ol>
+      <figure><img src="img/base_step7_a.png" alt="Battery fitted"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= G JOIN ======================= -->
+<section class="sheet" id="G">
+  <h2><span class="letter">G</span>Join the base and the body</h2>
+
+  <div class="step" id="G1">
+    <div class="step-h"><span class="code">G.1</span><h3>Plug in the motor</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Hold the body just above the base.</li>
+          <li>Plug the motor's white plug (hanging out of the cover) into the ULN2003's white socket.</li>
+          <li>Tuck the spare cable into the space above the Nano.</li>
+        </ol>
+      </div>
+      <figure><img src="img/twist_joint_a.png" alt="Body held just above the base"></figure>
+    </div>
+  </div>
+
+  <div class="step" id="G2">
+    <div class="step-h"><span class="code">G.2</span><h3>Twist-lock the base onto the body</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <figure><img src="img/body_notch_a.png" alt="Widest notch on the body"><figcaption>The body seen from behind.</figcaption></figure>
+      <figure><img src="img/base_tab_a.png" alt="Wide tab inside the base"><figcaption>The base seen from the front, looking in.</figcaption></figure>
+    </div>
+    <div class="cols" style="margin-top:10px">
+      <div>
+        <ol>
+          <li>Find the <b>widest of the three notches</b> in the bottom edge of the body (top-left picture), and the <b>wide tab</b> inside the base's rim, right above the USB-C hole (top-right picture).</li>
+          <li>Stand the base on the table with the button facing you.</li>
+          <li>Lower the body onto it so that the widest notch sits right above the wide tab. The other two tabs now line up with the other two notches.</li>
+          <li>Push the body straight down into the base until it stops (about 1 cm). If it won't go down, lift it and turn it a little: it only goes down in one position.</li>
+          <li>Hold the body still with one hand. With the other, turn the base a short way (about 20°) so the button moves to <b>your right</b>, until it stops.</li>
+        </ol>
+        <div class="box tip"><b class="t">To take it apart</b>Turn the base back (the button moves left) and pull the two halves apart.</div>
+        <div class="box check"><b class="t">Check</b>Lift the feeder by the body: the base stays on.</div>
+      </div>
+      <figure><img src="img/twist_lock.png" alt="Twist-lock seen from above"></figure>
+    </div>
+  </div>
+
+  <div class="step compact" id="G3">
+    <div class="step-h"><span class="code">G.3</span><h3>Final test</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Press the button. The light ring turns on and the disk starts turning.</li>
+          <li>Drop about 10 beans into the hopper. They should come out of the bottom of the base, a bean or two per notch, about one notch per second.</li>
+          <li>Press the button to stop.</li>
+        </ol>
+      </div>
+      <figure><img src="img/hero.png" alt="The finished feeder"></figure>
+    </div>
+  </div>
+
+  <div class="step" id="G4">
+    <div class="step-h"><span class="code">G.4</span><h3>Put it on the grinder</h3><span class="time">1 min</span></div>
+    <p>Set the feeder on top of the DF64 Gen 2 in place of the hopper. It sits the same way the original hopper did, and it can face any direction.</p>
+  </div>
+</section>
+
+<!-- ======================= H USE ======================= -->
+<section class="sheet" id="H">
+  <h2><span class="letter">H</span>Using your feeder</h2>
+
+  <div class="cols">
+    <div>
+      <div class="step" id="H1" style="border-top:0;margin-top:6px;padding-top:0">
+        <div class="step-h"><span class="code">H.1</span><h3>Daily use</h3></div>
+        <ul>
+          <li>Button <b>in</b>: the light ring turns on and, half a second later, the disk turns (about 12 turns per minute, roughly one notch per second).</li>
+          <li>Button <b>out</b>: off.</li>
+          <li>Forgot to switch off? It stops by itself after 10 minutes (the light ring stays on). Press the button twice to start again.</li>
+        </ul>
+      </div>
+      <div class="step" id="H2">
+        <div class="step-h"><span class="code">H.2</span><h3>Charging</h3></div>
+        <ol>
+          <li>Switch off. Open the rubber cap on the back jack and plug in a USB-C charger.</li>
+          <li>A full charge from empty takes about 2½ hours; charging stops by itself when full. The charge lights are inside the base, so you won't see them.</li>
+          <li>Close the cap afterwards to keep coffee dust out.</li>
+        </ol>
+        <p>One charge gives about <b>4 hours of turning</b>: around 100 doses of 2–3 minutes.</p>
+        <div class="box warn"><b class="t">First few charges</b>Stay nearby. After 30 minutes, feel the base: warm is fine. If it's too hot to hold comfortably, unplug it and see H.4. Don't charge overnight, and stop using the battery if it ever swells.</div>
+      </div>
+    </div>
+    <div>
+      <div class="step" id="H3" style="border-top:0;margin-top:6px;padding-top:0">
+        <div class="step-h"><span class="code">H.3</span><h3>Changing settings</h3></div>
+        <p>The settings are at the top of <code>coffee_feeder.ino</code>:</p>
+        <table>
+          <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+          <tr><td><code>DISK_RPM</code></td><td>12</td><td>Disk speed. Above about 14 the motor may skip.</td></tr>
+          <tr><td><code>DIRECTION</code></td><td>1</td><td>Set to −1 to turn the other way.</td></tr>
+          <tr><td><code>AUTO_STOP_MINUTES</code></td><td>10</td><td>Stop if left on; 0 = never.</td></tr>
+          <tr><td><code>BATTERY_CHECK</code></td><td>false</td><td><code>true</code> once R1 and R2 are fitted (C.11).</td></tr>
+          <tr><td><code>UNJAM_EVERY_STEPS</code></td><td>0</td><td>For example 2038: back off briefly every half turn to free stuck beans.</td></tr>
+        </table>
+        <p><b>To upload a change:</b> switch off, twist off the base, lift the Nano partly out of its slots, plug in the USB-C cable and upload as in B.3.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="step newpage" id="H4">
+    <div class="step-h"><span class="code">H.4</span><h3>Troubleshooting</h3></div>
+    <table>
+      <tr><th style="width:28%">Problem</th><th>What to check</th></tr>
+      <tr><td>Nothing lights up when switched on</td><td>Battery plugged into J1? Wake the battery's protection by charging for a second (D.2). Button wires: C and NO, not NC (C.3). Measure 5.0 V across the capacitor legs with the button in.</td></tr>
+      <tr><td>Light ring stays dark, but the motor runs</td><td>Swap the button's LED+ and LED− wires (14 and 15).</td></tr>
+      <tr><td>Light ring on, motor doesn't move</td><td>Motor plug fully in? ULN2003 jumper in place? 5 V between its + and − pins? Is the Nano's L light on? If not, re-upload the code (B.3).</td></tr>
+      <tr><td>Motor buzzes or shakes but doesn't turn</td><td>Wires 16–19 are out of order: A1→IN1, A2→IN2, A3→IN3, A4→IN4. Or <code>DISK_RPM</code> is set too high.</td></tr>
+      <tr><td>Disk catches or clicks while turning</td><td>A screw head sticks up above the floor (E.2), or the disk isn't pushed all the way down onto the shaft (E.3).</td></tr>
+      <tr><td>Beans jam</td><td>Try <code>DIRECTION = -1</code>, or <code>UNJAM_EVERY_STEPS = 2038</code> (H.3). Very large beans may not fit the 13 mm notches.</td></tr>
+      <tr><td>No charging with a USB-C-to-C cable</td><td>The jack needs CC resistors (C.2). A USB-A-to-C cable works meanwhile.</td></tr>
+      <tr><td>Base gets too hot while charging</td><td>Unplug. Advanced fix: replace the charger board's tiny resistor marked <b>122</b> (1.2 kΩ, next to the chip) with a 2.4 kΩ one (<b>242</b>). That halves the charging current and the heat; a full charge then takes about 4½ hours.</td></tr>
+      <tr><td>A board won't slide into its slots after soldering</td><td>A joint or wire is hitting a post: melt the joint flatter or move the wire toward the middle of the board. If needed, trim the post's inner edge carefully with a craft knife.</td></tr>
+      <tr><td>A board is loose in its slots</td><td>Fold a small piece of paper into the slot, or add a tiny dab of hot glue.</td></tr>
+      <tr><td>Upload says "not in sync"</td><td>Tools → Processor → ATmega328P (Old Bootloader).</td></tr>
+      <tr><td>Base won't twist on</td><td>Widest notch over the wide tab, body pushed fully down, then turn the base so the button moves right (G.2).</td></tr>
+    </table>
+  </div>
+
+  <div class="step" id="H5">
+    <div class="step-h"><span class="code">H.5</span><h3>Cleaning</h3></div>
+    <p>Twist off the base, pull out the bottom cover and lift the disk off the shaft. Brush or blow out the coffee dust and wipe with a dry cloth. Never get the base or the motor wet.</p>
+  </div>
+</section>
+
+<!-- ======================= APPENDIX ======================= -->
+<section class="sheet" id="X">
+  <h2>Appendix</h2>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:6px">Full wire list</h3>
+      <table>
+        <tr><th>#</th><th>From</th><th>To</th></tr>
+        <tr><td class="n">1</td><td>J1 + wire (battery socket)</td><td>Charger B+</td></tr>
+        <tr><td class="n">2</td><td>J1 − wire</td><td>Charger B−</td></tr>
+        <tr><td class="n">3</td><td>J3 red (to the USB-C jack)</td><td>Charger + (IN+)</td></tr>
+        <tr><td class="n">4</td><td>J3 black</td><td>Charger − (IN−)</td></tr>
+        <tr><td class="n">5</td><td>Button C</td><td>Charger OUT+</td></tr>
+        <tr><td class="n">6</td><td>Button NO</td><td>Boost VIN+</td></tr>
+        <tr><td class="n">7</td><td>Charger OUT−</td><td>Boost VIN−</td></tr>
+        <tr><td class="n">8</td><td>Boost VOUT+</td><td>Capacitor + leg</td></tr>
+        <tr><td class="n">9</td><td>Boost VOUT−</td><td>Capacitor − leg</td></tr>
+        <tr><td class="n">10</td><td>Capacitor + leg</td><td>Nano 5V</td></tr>
+        <tr><td class="n">11</td><td>Capacitor − leg</td><td>Nano GND</td></tr>
+        <tr><td class="n">12</td><td>Capacitor + leg</td><td>ULN2003 +</td></tr>
+        <tr><td class="n">13</td><td>Capacitor − leg</td><td>ULN2003 −</td></tr>
+        <tr><td class="n">14</td><td>Button LED+</td><td>Capacitor + leg</td></tr>
+        <tr><td class="n">15</td><td>Button LED−</td><td>Capacitor − leg</td></tr>
+        <tr><td class="n">16</td><td>Nano A1</td><td>ULN2003 IN1</td></tr>
+        <tr><td class="n">17</td><td>Nano A2</td><td>ULN2003 IN2</td></tr>
+        <tr><td class="n">18</td><td>Nano A3</td><td>ULN2003 IN3</td></tr>
+        <tr><td class="n">19</td><td>Nano A4</td><td>ULN2003 IN4</td></tr>
+        <tr><td class="n">R1, R2</td><td colspan="2"><i>Optional (C.11):</i> 100 kΩ from boost VIN+ to Nano A0, and 100 kΩ from A0 to the capacitor − leg</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:6px">Parts and where they came from</h3>
+      <table>
+        <tr><th>Part</th><th>Option to pick</th></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005011979367691.html">LiPo 103450 2000 mAh, PH2.0 plug</a></td><td>1 pc</td></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005007089641829.html">TP4056 charger with protection</a></td><td>Type-C</td></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005009065980527.html">MT3608 boost board</a></td><td>no USB</td></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005012899251640.html">Arduino Nano</a></td><td>Type-C, unsoldered</td></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005009089856380.html">28BYJ-48 + ULN2003</a></td><td>5 V, 1 set</td></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005006256311650.html">Waterproof USB-C jack</a></td><td>6P</td></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005006477375437.html">12 mm LED-ring button</a></td><td>12 mm with wire, 3–6 V, self-locking</td></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005011794947106.html">JST-PH 2-pin pigtail pairs</a></td><td>5 pairs</td></tr>
+        <tr><td><a href="https://www.aliexpress.com/item/1005004832742535.html">470 µF 16 V capacitors</a></td><td>20 pcs</td></tr>
+      </table>
+      <p class="small">More detail, alternatives and the full shopping list: <code>BOM_AliExpress.md</code> in the repository.</p>
+    </div>
+  </div>
+  <div class="step newpage" id="X2">
+    <div class="step-h"><h3>Circuit diagram</h3></div>
+    <p>For reference: the same circuit as the wiring pictures, drawn as a schematic.</p>
+    <figure><img src="img/schematic.png" alt="Circuit diagram"></figure>
+    <p class="small" style="margin-top:14px">Coffee Bean Slow Feeder by jovit · Released under the MIT License · <a href="https://github.com/jovit/coffee-bean-slow-feeder">github.com/jovit/coffee-bean-slow-feeder</a></p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
