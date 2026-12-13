@@ -32,8 +32,9 @@ p { margin: 0 0 10px; }
 .time { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
 .cols.narrowfig { grid-template-columns: 1.25fr 1fr; }
+.cols.howto { grid-template-columns: 1.2fr 0.8fr; }
 figure { margin: 0; }
-figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+figure img { width: 100%; height: auto; display: block; border-radius: 6px; cursor: zoom-in; }
 figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .stack figure { margin-top: 10px; }
 .stack figure img { max-width: 1050px; margin: 0 auto; }
@@ -66,7 +67,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
 .cover-imgs { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: end; }
 .small { font-size: 13px; color: var(--muted); }
 @media screen and (max-width: 860px) {
-  .cols, .cols.narrowfig, .cover-grid, .cover-imgs { grid-template-columns: 1fr; }
+  .cols, .cols.narrowfig, .cols.howto, .cover-grid, .cover-imgs { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr 1fr; }
   .toc { columns: 1; }
   section.sheet { padding: 18px; }
@@ -156,7 +157,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
     <div><b><a href="#H">H · Using your feeder</a></b>H.1 Daily use · H.2 Charging · H.3 Changing settings · H.4 Troubleshooting · H.5 Cleaning</div>
     <div><b><a href="#X">Appendix</a></b>Full wire list · Circuit diagram · Parts list with links</div>
   </div>
-  <div class="cols" style="margin-top:16px;grid-template-columns:1.2fr 0.8fr">
+  <div class="cols howto" style="margin-top:16px">
     <div>
       <h3>How the feeder works</h3>
       <ol>
@@ -185,6 +186,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
           <li><span style="color:var(--warn);font-weight:700">Red boxes</span> are safety warnings. <span style="color:var(--tip);font-weight:700">Blue boxes</span> are tips.</li>
           <li>Pictures come from the 3D model. Your boards may look slightly different: <b>always trust the printed labels on your boards.</b></li>
           <li>"Front" means the side with the button. "Left" and "right" are as seen from the front, looking down into the base.</li>
+          <li class="no-print">Tap or click any picture to open it full size, so you can zoom in.</li>
         </ul>
       </div>
       <div class="step" id="s0-2">
@@ -1045,5 +1047,10 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
 </section>
 
 </div>
+<script>
+document.addEventListener('click', e => {
+  if (e.target.matches('figure img')) window.open(e.target.src, '_blank', 'noopener');
+});
+</script>
 </body>
 </html>
