@@ -22,7 +22,7 @@ The guide assumes no prior electronics experience. It covers tools, multimeter a
 - **Slow, even feeding:** a 28BYJ-48 stepper turns a 5-notch disk at 12 rpm (about one notch per second). The beans fall through a drop hole and a tube in the base straight into the grinder.
 - **Battery powered with USB-C charging:** 2000 mAh LiPo, TP4056 charger, MT3608 boost to 5 V. About 4 hours of running per charge (roughly 100 doses of 2–3 minutes). The waterproof USB-C port is on the back, away from the coffee.
 - **One-button use:** a 12 mm latching button with an LED ring is the power switch. The motor soft-starts, and stops by itself after 10 minutes if you forget it.
-- **No glue, four printed parts:** the bottom cover clicks into the body with two snap arms, and the electronics base twist-locks onto the body (a 20° bayonet with one wide tab, so it only fits one way).
+- **No glue, four printed parts:** the bottom cover clicks into the body with two snap arms, and the electronics base twist-locks onto the body (a 20° bayonet with one wide tab, so it only fits one way). The boards slide into printed holders, and a strip of double-sided tape holds the battery down.
 - **Easy to print:** about 4 h 15 min and 155 g of PLA on a Bambu Lab P1S. Only the body and the base need supports (tree, build plate only).
 
 ---
@@ -58,7 +58,7 @@ The Fusion source file isn't included because it contains third-party models of 
 
 ## Quick start
 
-1. **Order the parts:** see [`BOM_AliExpress.md`](BOM_AliExpress.md). Don't forget the two **M3 × 8 mm** socket-head screws and nuts for the motor.
+1. **Order the parts:** see [`BOM_AliExpress.md`](BOM_AliExpress.md). Don't forget the two **M3 × 8 mm** socket-head screws and nuts for the motor, and a few centimetres of double-sided tape for the battery.
 2. **Print:** open [`print/Coffee_Bean_Slow_Feeder_P1S.3mf`](print/Coffee_Bean_Slow_Feeder_P1S.3mf) in Bambu Studio, or slice the files in [`stl/`](stl/) on any printer (0.2 mm layers, 2–3 walls, 15 % infill, tree supports on build plate only for the body and the base).
 3. **Upload the code:** open [`firmware/coffee_feeder/coffee_feeder.ino`](firmware/coffee_feeder/coffee_feeder.ino) in the Arduino IDE, choose **Arduino Nano** and processor **ATmega328P** (or **ATmega328P (Old Bootloader)** if the upload fails), and click Upload.
 4. **Build:** follow the [build guide](https://jovit.github.io/coffee-bean-slow-feeder/) from section 0 to G.
@@ -75,6 +75,13 @@ The settings are at the top of `coffee_feeder.ino`:
 | `BATTERY_CHECK` | `false` | Set to `true` once the two optional 100 kΩ resistors are fitted (guide step C.11), to stop at low battery. |
 | `LOW_BATTERY_V` | `3.30` | Low-battery threshold, in volts. |
 | `UNJAM_EVERY_STEPS` | `0` | For example `2038`: back off briefly every half turn to free stuck beans. |
+
+---
+
+## Changes
+
+- **2026-12-13:** The charger holder in the electronics base now fits the real TP4056 USB-C board (26.7 × 17.15 × 0.95 mm). Its B+/B− end slides into a slot, and its own USB-C socket slides down a channel. The battery is now held down with double-sided tape. **If you printed the electronics base before this date, reprint it.** The other parts didn't change.
+- **2026-12-12:** First release.
 
 ---
 

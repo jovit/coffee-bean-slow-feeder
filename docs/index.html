@@ -132,7 +132,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <div class="fact"><b>4 h</b>printing, about 155 g of PLA</div>
         <div class="fact"><b>3–4 h</b>assembly, including 19 soldered wires</div>
         <div class="fact"><b>USB-C</b>charging, about 4 h of running per charge</div>
-        <div class="fact"><b>0 glue</b>everything clicks, slides or twists together</div>
+        <div class="fact"><b>0 glue</b>everything clicks, slides or twists together; tape holds the battery</div>
       </div>
       <div class="box tip"><b class="t">Files and web version</b>
         Everything (this guide, print files, code) is at <a href="https://github.com/jovit/coffee-bean-slow-feeder">github.com/jovit/coffee-bean-slow-feeder</a>.
@@ -272,6 +272,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
           <tr><td class="n">2 + 2</td><td><b>M3 × 8 mm</b> socket-head (Allen) screws and M3 nuts, for the motor.</td></tr>
           <tr><td class="n">~1 m</td><td>Thin stranded wire, 22–26 AWG, ideally in several colours. <b>No wire?</b> Use the 3 spare JST pigtail pairs: cut their plugs off and you have 12 short red and black wires.</td></tr>
           <tr><td class="n">—</td><td>Heat-shrink 2–3 mm, or electrical tape</td></tr>
+          <tr><td class="n">~4 cm</td><td>Double-sided tape, about 1 cm wide, to hold the battery down (F.8). Foam mounting tape up to 1 mm thick, or thin tape.</td></tr>
           <tr><td class="n">2</td><td><i>Optional:</i> 100 kΩ resistors, for the low-battery stop (C.11)</td></tr>
           <tr><td class="n">2</td><td><i>Only if needed:</i> 5.1 kΩ resistors (C.2)</td></tr>
         </table>
@@ -763,7 +764,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
 <!-- ======================= F BASE ======================= -->
 <section class="sheet" id="F">
   <h2><span class="letter">F</span>Put the electronics into the base</h2>
-  <p class="intro">All the boards are now joined by wires, so move them as one bundle and <b>never pull on a wire</b>. Keep the battery unplugged until F.8. The order matters: the charger goes in before the USB-C jack, because the jack covers its slots.</p>
+  <p class="intro">All the boards are now joined by wires, so move them as one bundle and <b>never pull on a wire</b>. Keep the battery unplugged until F.8. The order matters: the charger goes in before the USB-C jack, because the jack sits right above the charger and stops it from lifting out.</p>
 
   <div class="step compact" id="F1">
     <div class="step-h"><span class="code">F.1</span><h3>Button</h3><span class="time">5 min</span></div>
@@ -781,10 +782,15 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
   <div class="step compact" id="F2">
     <div class="step-h"><span class="code">F.2</span><h3>Charger (TP4056)</h3><span class="time">5 min</span></div>
     <div class="cols">
-      <ol>
-        <li>Slide the charger board down into the two slots at the <b>back</b> wall, parts facing the middle of the base.</li>
-        <li>Its own USB-C socket goes on the <b>right</b>, where it drops into a small pocket. It isn't used.</li>
-      </ol>
+      <div>
+        <ol>
+          <li>Hold the charger with its parts facing the middle of the base and its own USB-C socket on the <b>right</b>.</li>
+          <li>Lower it against the <b>back</b> wall: its left end (B+, B−) slides down the slot in the left post, and its USB-C socket slides down the channel in the right post.</li>
+          <li>Push it down until it stands on the floor. Its own USB-C socket isn't used.</li>
+        </ol>
+        <div class="box check"><b class="t">Check</b>The charger can't tip forward or fall out. A little wiggle is fine.</div>
+        <div class="box tip"><b class="t">Won't go down?</b>A wire or joint on an end pad is touching a post. Bend the wire toward the middle of the board.</div>
+      </div>
       <figure><img src="img/base_step2_a.png" alt="Charger fitted"></figure>
     </div>
   </div>
@@ -854,11 +860,16 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
   <div class="step compact" id="F8">
     <div class="step-h"><span class="code">F.8</span><h3>Battery</h3><span class="time">5 min</span></div>
     <div class="cols">
-      <ol>
-        <li>Make sure the button is <b>out</b> (off).</li>
-        <li>Plug the battery into J1.</li>
-        <li>Lower the battery into its cradle, standing on its long edge, with its wire end toward the <b>back</b>.</li>
-      </ol>
+      <div>
+        <div class="box need"><b class="t">You need</b>The battery and about 4 cm of double-sided tape, 1 cm wide (foam mounting tape up to 1 mm thick, or thin tape).</div>
+        <ol>
+          <li>Make sure the button is <b>out</b> (off).</li>
+          <li>Plug the battery into J1.</li>
+          <li>Stick the tape along one of the battery's two <b>long, narrow edges</b> and peel off the backing.</li>
+          <li>Lower the battery into its cradle, standing on the taped edge, with its wire end toward the <b>back</b>. Press it down firmly for 10 seconds.</li>
+        </ol>
+        <div class="box warn"><b class="t">Taking it out later</b>Rock it gently and pull it straight up. Never lever it out with a screwdriver or knife: a punctured battery can catch fire.</div>
+      </div>
       <figure><img src="img/base_step7_a.png" alt="Battery fitted"></figure>
     </div>
   </div>

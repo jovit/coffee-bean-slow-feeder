@@ -5,7 +5,7 @@ These are the exact parts the build guide and the printed slots in the electroni
 | # | Part | Qty used | Option to pick | Notes | Link |
 |---:|---|---:|---|---|---|
 | 1 | LiPo battery **103450**, 3.7 V 2000 mAh, JST-PH 2.0 plug | 1 | 1 pc | The battery cradle is sized for a 103450 cell (10 × 34 × 50 mm). Check the plug polarity before use (guide B.1). | [AliExpress](https://www.aliexpress.com/item/1005011979367691.html) |
-| 2 | **TP4056** USB-C charger board **with protection** | 1 | Type-C | Sold in packs; one is used. | [AliExpress](https://www.aliexpress.com/item/1005007089641829.html) |
+| 2 | **TP4056** USB-C charger board **with protection** | 1 | Type-C | Sold in packs; one is used. The holder fits this board: 26.7 × 17.15 × 0.95 mm, with its USB-C socket sticking out slightly at one end. | [AliExpress](https://www.aliexpress.com/item/1005007089641829.html) |
 | 3 | **MT3608** boost board | 1 | no USB | Set to 5.0 V during the build (guide C.5). | [AliExpress](https://www.aliexpress.com/item/1005009065980527.html) |
 | 4 | **Arduino Nano** (ATmega328P), USB-C | 1 | Type-C, unsoldered | Pins not soldered: the wires are soldered straight to the board. | [AliExpress](https://www.aliexpress.com/item/1005012899251640.html) |
 | 5 | **28BYJ-48** 5 V stepper motor + **ULN2003** driver board | 1 set | 5 V, 1 set | | [AliExpress](https://www.aliexpress.com/item/1005009089856380.html) |
@@ -20,6 +20,7 @@ These are the exact parts the build guide and the printed slots in the electroni
 |---:|---|---|
 | 2 + 2 | **M3 × 8 mm socket-head screws** and **M3 nuts** | Hold the motor. The heads sit in recesses in the hopper floor. |
 | ~1 m | Thin stranded wire, 22–26 AWG | Several colours helps. The spare JST pigtails also work. |
+| ~4 cm | Double-sided tape, about 1 cm wide | Holds the battery down in its cradle (guide F.8). Foam mounting tape up to 1 mm thick, or thin tape. |
 | — | Heat-shrink tubing 2–3 mm, or electrical tape | |
 | ~160 g | PLA filament | For the four printed parts. |
 | 2 | 100 kΩ resistors (*optional*) | Only for the low-battery stop (guide C.11). |
