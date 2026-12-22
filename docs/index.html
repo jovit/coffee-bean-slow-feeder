@@ -35,6 +35,7 @@ p { margin: 0 0 10px; }
 .cols.howto { grid-template-columns: 1.2fr 0.8fr; }
 figure { margin: 0; }
 figure img { width: 100%; height: auto; display: block; border-radius: 6px; cursor: zoom-in; }
+figure img.partsrow { max-width: 1050px; margin: 0 auto; }
 figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .stack figure { margin-top: 10px; }
 .stack figure img { max-width: 1050px; margin: 0 auto; }
@@ -50,6 +51,7 @@ li { margin: 3px 0; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 15px; }
 th, td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; }
 th { background: var(--soft); }
+table.sizes td:not(:first-child) { white-space: nowrap; }
 td.n { text-align: center; font-weight: 700; white-space: nowrap; }
 .wire { display: inline-block; width: 24px; height: 24px; line-height: 21px; text-align: center; border-radius: 50%; border: 2.5px solid #555; font-weight: 700; font-size: 13px; background: #fff; }
 .w-red { border-color: #d62728; } .w-black { border-color: #222; } .w-grey { border-color: #7f7f7f; }
@@ -103,6 +105,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
   .box { padding: 6px 10px; margin: 7px 0; }
   .facts .fact b { font-size: 15pt; }
   .cover figure img { max-height: 5.9in; }
+  figure img.partsrow { max-height: 1.4in; }
   .toc { font-size: 10pt; }
   a { color: inherit; text-decoration: none; }
   .avoid { break-inside: avoid; }
@@ -129,10 +132,10 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
       <p class="lead">A 3D-printed, battery-powered feeder that sits on a <b>DF64 Gen 2</b> grinder. A small motor turns a notched disk that drops beans into the grinder a few at a time.</p>
       <p>This guide assumes you have never done anything like this before. Every step tells you what you need, exactly what to do, and how to check it worked.</p>
       <div class="facts">
-        <div class="fact"><b>4 h</b>printing, about 155 g of PLA</div>
+        <div class="fact"><b>5 h</b>printing, about 180 g of PLA</div>
         <div class="fact"><b>3–4 h</b>assembly, including 19 soldered wires</div>
         <div class="fact"><b>USB-C</b>charging, about 4 h of running per charge</div>
-        <div class="fact"><b>0 glue</b>everything clicks, slides or twists together; tape holds the battery</div>
+        <div class="fact"><b>0 glue</b>everything clicks, slides or twists together; tape holds the battery and one small part</div>
       </div>
       <div class="box tip"><b class="t">Files and web version</b>
         Everything (this guide, print files, code) is at <a href="https://github.com/jovit/coffee-bean-slow-feeder">github.com/jovit/coffee-bean-slow-feeder</a>.
@@ -152,8 +155,8 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
     <div><b><a href="#C">C · Solder the electronics (on the table)</a></b>C.1 Dry fit and plan · C.2 USB-C jack · C.3 Button wires · C.4 Wires 1–7 · C.5 Set 5.0 V · C.6–C.10 Wires 8–19 · C.11 Optional low-battery stop · C.12 Inspect</div>
     <div><b><a href="#D">D · Test on the table</a></b>D.1 First power-on · D.2 Charging test</div>
     <div><b><a href="#E">E · Build the body</a></b>E.1 Fit the motor · E.2 Screw it in · E.3 Fit the disk · E.4 Motor plug through the cover · E.5 Click the cover in</div>
-    <div><b><a href="#F">F · Put the electronics into the base</a></b>F.1 Button · F.2 Charger · F.3 USB-C jack · F.4 Boost board · F.5 Nano · F.6 Motor driver · F.7 Tidy wires · F.8 Battery</div>
-    <div><b><a href="#G">G · Join the base and the body</a></b>G.1 Plug in the motor · G.2 Twist-lock · G.3 Final test · G.4 On the grinder</div>
+    <div><b><a href="#F">F · Put the electronics on the insert</a></b>F.1 Battery · F.2 Boost board · F.3 Charger · F.4 Nano · F.5 Motor driver · F.6 Capacitor · F.7 Button and USB-C jack · F.8 Tidy the wires and test</div>
+    <div><b><a href="#G">G · Put it together</a></b>G.1 Plug in the motor · G.2 Slide the insert into the base · G.3 Twist-lock · G.4 Final test · G.5 On the grinder</div>
     <div><b><a href="#H">H · Using your feeder</a></b>H.1 Daily use · H.2 Charging · H.3 Changing settings · H.4 Troubleshooting · H.5 Cleaning</div>
     <div><b><a href="#X">Appendix</a></b>Full wire list · Circuit diagram · Parts list with links</div>
   </div>
@@ -164,12 +167,12 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <li>You pour beans into the top of the <b>main body</b> (the hopper).</li>
         <li>A small motor under the hopper floor slowly turns the <b>disk</b>.</li>
         <li>Each of the disk's five notches picks up a bean or two and carries them to the <b>drop hole</b>.</li>
-        <li>The beans fall through the <b>bottom cover</b> and the tube in the <b>electronics base</b> straight into the grinder.</li>
-        <li>The base holds the electronics: the <b>battery</b>, its <b>charger</b>, a <b>boost board</b> that makes 5 V, the <b>Arduino Nano</b> (the "brain" that runs the motor), the <b>motor driver</b>, the <b>on/off button</b> and a <b>USB-C</b> charging port.</li>
+        <li>The beans fall through the <b>bottom cover</b> and the tube in the <b>electronics insert</b> straight into the grinder.</li>
+        <li>The insert holds all the electronics: the <b>battery</b>, its <b>charger</b>, a <b>boost board</b> that makes 5 V, the <b>Arduino Nano</b> (the "brain" that runs the motor), the <b>motor driver</b>, the <b>on/off button</b> and a <b>USB-C</b> charging port. It slides into the <b>electronics base</b>, an empty cup that sits on the grinder.</li>
       </ol>
-      <p>You will print 4 parts, load the code onto the Nano, solder 19 wires on the table, test everything, then put it all together.</p>
+      <p>You will print 5 parts, load the code onto the Nano, solder 19 wires on the table, clip everything onto the insert and test it in the open. Only then does the insert slide into the base.</p>
     </div>
-    <figure><img src="img/exploded_a.png" alt="Body and base pulled apart" style="max-height:4.3in"></figure>
+    <figure><img src="img/exploded_a.png" alt="Body, insert and base pulled apart" style="max-height:4.3in"></figure>
   </div>
 </section>
 
@@ -272,11 +275,11 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
           <tr><td class="n">2 + 2</td><td><b>M3 × 8 mm</b> socket-head (Allen) screws and M3 nuts, for the motor.</td></tr>
           <tr><td class="n">~1 m</td><td>Thin stranded wire, 22–26 AWG, ideally in several colours. <b>No wire?</b> Use the 3 spare JST pigtail pairs: cut their plugs off and you have 12 short red and black wires.</td></tr>
           <tr><td class="n">—</td><td>Heat-shrink 2–3 mm, or electrical tape</td></tr>
-          <tr><td class="n">~4 cm</td><td>Double-sided tape, about 1 cm wide, to hold the battery down (F.8). Foam mounting tape up to 1 mm thick, or thin tape.</td></tr>
+          <tr><td class="n">~15 cm</td><td>Double-sided tape, 1–2 cm wide, for the battery (F.1) and the capacitor (F.6). Foam mounting tape up to 1 mm thick, or thin tape.</td></tr>
           <tr><td class="n">2</td><td><i>Optional:</i> 100 kΩ resistors, for the low-battery stop (C.11)</td></tr>
           <tr><td class="n">2</td><td><i>Only if needed:</i> 5.1 kΩ resistors (C.2)</td></tr>
         </table>
-        <p><b>Printed:</b> Main Body, Bottom Cover, Electronics Base and Disk (section A).</p>
+        <p><b>Printed:</b> Main Body, Bottom Cover, Electronics Base, Electronics Insert and Disk (section A).</p>
       </div>
     </div>
   </div>
@@ -318,24 +321,35 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
 <!-- ======================= A PRINT ======================= -->
 <section class="sheet" id="A">
   <h2><span class="letter">A</span>Print the parts</h2>
-  <p class="intro">About 4 hours of printing. If you printed the parts before, you only need to reprint parts that changed. The disk didn't change, so you can reuse yours.</p>
+  <p class="intro">About 5 hours of printing. <b>Printed an earlier version?</b> You only need the new base and the insert: use <code>print/New_Base_and_Insert_P1S.3mf</code> (2 h 10 min, 77 g). The body, cover and disk haven't changed.</p>
 
   <div class="step" id="A1">
-    <div class="step-h"><span class="code">A.1</span><h3>Print the parts</h3><span class="time">4 h 15 min (printer)</span></div>
+    <div class="step-h"><span class="code">A.1</span><h3>Print the parts</h3><span class="time">5 h 5 min (printer)</span></div>
+    <figure style="margin-bottom:10px"><img src="img/printed_parts.png" alt="The five printed parts" class="partsrow"></figure>
     <div class="cols narrowfig">
       <div>
-        <div class="box need"><b class="t">You need</b>The printer, at least 160 g of PLA, and the file <code>print/Coffee_Bean_Slow_Feeder_P1S.3mf</code> from the project (download in B.2).</div>
+        <div class="box need"><b class="t">You need</b>The printer, at least 190 g of PLA, and the file <code>print/Coffee_Bean_Slow_Feeder_P1S.3mf</code> from the project (download in B.2).</div>
         <ol>
           <li>Open the 3MF file in <b>Bambu Studio</b>. It is set up for a <b>P1S</b>, 0.4 mm nozzle, 0.20 mm layers, Bambu PLA Basic, and the smooth PEI (High Temp) plate.</li>
-          <li>Already have a disk? Click <b>04_Disk</b> in the object list and press <kbd>Delete</kbd>.</li>
           <li>In <b>Project Filaments</b>, pick the AMS slot with your PLA. If more than one filament is listed, make every part use the same one.</li>
-          <li>Click <b>Slice plate</b>: about 4 h 15 min and 155 g.</li>
+          <li>Click <b>Slice plate</b>: about 5 h 5 min and 180 g.</li>
           <li>Click <b>Print plate</b>, choose your printer and start.</li>
         </ol>
-        <div class="box tip"><b class="t">Another printer?</b>Use the STL files in <code>stl/</code>, as they are (already flat side down): 0.2 mm layers, 2–3 walls, 15 % infill. Tree supports <b>on build plate only</b> for the main body and the electronics base; no supports for the cover and the disk.</div>
+        <p>Two panels of the insert show on the outside of the base: print both in the same colour, or not, if you like the contrast.</p>
         <div class="box check"><b class="t">Check</b>All parts finished, with no loose or missing layers.</div>
       </div>
-      <figure><img src="img/printed_parts.png" alt="Printed parts"></figure>
+      <div>
+        <div class="box warn"><b class="t">Measure your boards first (2 min)</b>The clips on the insert fit these sizes. Sellers' boards vary, so check yours before printing:
+          <table style="margin:8px 0 2px;background:#fff" class="sizes">
+            <tr><th>Board</th><th>Length</th><th>Width</th></tr>
+            <tr><td>Boost (MT3608)</td><td>36.3–37.6 mm</td><td>16.5–17.7 mm</td></tr>
+            <tr><td>Nano (without USB-C)</td><td>42–43.8 mm</td><td>17.3–18.3 mm</td></tr>
+            <tr><td>Motor driver (ULN2003)</td><td>34–35.6 mm</td><td>31–32.3 mm</td></tr>
+            <tr><td>Charger (without USB-C)</td><td>26.7 mm</td><td>17.15 mm</td></tr>
+          </table>
+          The bare boards may be up to 1.7 mm thick. The battery is taped, so its size isn't critical.</div>
+        <div class="box tip"><b class="t">Another printer?</b>Use the STL files in <code>stl/</code>, as they are (already flat side down): 0.2 mm layers, 15 % infill. Walls: <b>4 for the insert</b>, 3 for the base, 2–3 for the rest, so the clips and thin walls print solid. Tree supports <b>on build plate only</b> for the main body and the base; no supports for the insert, the cover and the disk.</div>
+      </div>
     </div>
   </div>
 
@@ -347,7 +361,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <ol>
           <li><b>Main body:</b> the supports are inside, under the sloped floor and in the bean chute. Reach in from the bottom with pliers, wiggle each piece and pull it out.</li>
           <li><b>Electronics base:</b> turn it upside down and pull the supports out of the ring-shaped groove on the underside.</li>
-          <li>Snip off any thin strings with the flush cutters.</li>
+          <li><b>Electronics insert:</b> it has no supports. Snip off any thin strings with the flush cutters, and check that the two narrow slits beside each of the two wide spring tongues are open (if not, run a craft knife down them).</li>
         </ol>
         <div class="box check"><b class="t">Check</b>Drop a coffee bean into the round hole in the hopper floor (picture). It must fall straight out of the bottom of the body without catching.</div>
       </div>
@@ -359,8 +373,9 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
     <div class="step-h"><span class="code">A.3</span><h3>Test the fits</h3><span class="time">10 min</span></div>
     <ol>
       <li>Push the bottom cover up into the body, tall wall first (it fits only one way), until both side arms click. Pull it out again with a finger in its round hole. The cover is explained in E.5.</li>
-      <li>Twist the empty base onto the body, as described in G.2, then twist it off again.</li>
-      <li>Set the empty base on your grinder: it should sit just like the original hopper.</li>
+      <li>Slide the empty insert into the base (G.2): its two panels go into the two slits. Push until both arms click, then pull it out again by the panels.</li>
+      <li>Put the insert back in and twist the base onto the body, as described in G.3. Twist it off again.</li>
+      <li>Set the base on your grinder: it should sit just like the original hopper.</li>
     </ol>
     <div class="box check"><b class="t">Check</b>Everything goes together without forcing. If something is very tight, scrape the contact surfaces lightly with a craft knife.</div>
   </div>
@@ -429,29 +444,29 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
 <!-- ======================= C SOLDER ======================= -->
 <section class="sheet" id="C">
   <h2><span class="letter">C</span>Solder the electronics (on the table)</h2>
-  <p class="intro">All 19 wires are soldered on the table, <b>before</b> anything goes into the base: once the boards are in their slots you can't reach the pads. <b>Keep the battery unplugged</b> unless a step tells you otherwise.</p>
+  <p class="intro">All 19 wires are soldered on the table, <b>before</b> the boards go onto the insert: a hot iron would melt the plastic. <b>Keep the battery unplugged</b> unless a step tells you otherwise.</p>
 
   <div class="step" id="C1">
     <div class="step-h"><span class="code">C.1</span><h3>Dry fit and plan</h3><span class="time">20 min</span></div>
     <div class="cols narrowfig">
       <div>
-        <div class="box need"><b class="t">You need</b>The empty electronics base, all bare boards, the map on the right.</div>
+        <div class="box need"><b class="t">You need</b>The empty electronics insert, all bare boards, the map on the right.</div>
         <ol>
-          <li>Slide each bare board down into its slots, as shown on the map, to see which way it faces. The boards' side edges slide in the slots.</li>
+          <li>Clip each bare board onto the insert once, as shown in F.2 to F.5, to see where it goes and which way it faces.</li>
           <li>Look at where the pads you'll use end up (see the wiring pictures in C.4 to C.10).</li>
-          <li>Take the boards out again.</li>
+          <li>Take the boards off again. <b>Boost and charger:</b> push the clip arm away with a fingernail. <b>Nano and motor driver:</b> push the wide tongue away from the board and lift the board.</li>
         </ol>
-        <p><b>Which side of each board the wires go on</b> (there's not much space):</p>
+        <p><b>Which side of each board the wires go on:</b></p>
         <table>
           <tr><th>Board</th><th>Wires on this side</th></tr>
-          <tr><td>Charger (TP4056)</td><td>The parts side. Trim any wire ends sticking out of the back flush: only 1.5 mm of space behind it.</td></tr>
-          <tr><td>Boost (MT3608)</td><td>The side <b>without</b> parts: its parts side almost touches the battery cradle.</td></tr>
-          <tr><td>Nano</td><td>The side <b>without</b> the USB-C connector (toward the middle of the base).</td></tr>
+          <tr><td>Charger (TP4056)</td><td>The parts side. Trim any wire ends sticking out of the back flush: only 1.3 mm of space behind it.</td></tr>
+          <tr><td>Boost (MT3608)</td><td>The parts side. Trim the back flush: only 1.5 mm of space behind it. (Earlier versions of this guide used the back: those four wires have to move.)</td></tr>
+          <tr><td>Nano</td><td>The side with the USB-C connector: it faces the open middle. (Already soldered from the other side? That fits too.)</td></tr>
           <tr><td>Motor driver (ULN2003)</td><td>Solder onto its pins, near their tips.</td></tr>
         </table>
-        <div class="box tip"><b class="t">Rules for every wire</b>Cut wires 8–10 cm long, strip 5 mm at each end and tin them. Lead every wire along its board and upward: <b>nothing may stick out past a board's side edges</b>, which slide into the slots. Keep joints small. Label each wire with its number on a tape flag.</div>
+        <div class="box tip"><b class="t">Rules for every wire</b>Cut wires 8–10 cm long, strip 5 mm at each end and tin them. Keep joints small, and lead each wire away from the board's ends: that's where the clips hold it. Label each wire with its number on a tape flag.</div>
       </div>
-      <figure><img src="img/base_layout.png" alt="Map of the base"><figcaption>The base from above. Front (button) at the bottom.</figcaption></figure>
+      <figure><img src="img/insert_layout.png" alt="Map of the insert"><figcaption>The insert from above. Front (button) at the bottom.</figcaption></figure>
     </div>
   </div>
 
@@ -569,7 +584,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <li>Wire <span class="wire w-red">10</span>: capacitor <b>+</b> leg → Nano <b>5V</b>.</li>
         <li>Wire <span class="wire w-black">11</span>: capacitor <b>−</b> leg → Nano <b>GND</b>, the pad between RST and VIN on the same edge.</li>
       </ol>
-      <div class="box tip"><b class="t">On the Nano</b>Push the wire through the pad's hole from the side <b>without</b> the USB-C connector and solder it on the other side. Then bend the wire up along the board.</div>
+      <div class="box tip"><b class="t">On the Nano</b>Push the wire through the pad's hole from the side <b>with</b> the USB-C connector and solder it on the flat side. Then bend the wire up along the board.</div>
     </div>
     <figure><img src="img/wire_10_11.png" alt="Wires 10 and 11"></figure>
   </div>
@@ -611,7 +626,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
       </table>
       <div>
         <div class="box warn"><b class="t">The order matters</b>Mixed-up wires make the motor buzz instead of turning. If all your wires are the same colour, label all eight ends first.</div>
-        <div class="box tip"><b class="t">Why A1–A4?</b>In the base, the Nano's other row of pads (D2–D12) sits down between the floor rails, where no wire fits.</div>
+        <div class="box tip"><b class="t">Why A1–A4?</b>On the insert, the Nano's other row of pads (D2–D12) ends up at the bottom, next to the floor, where it's hard to reach.</div>
       </div>
     </div>
     <figure><img src="img/wire_16_19.png" alt="Wires 16 to 19"></figure>
@@ -737,7 +752,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <ol>
           <li>Hold the bottom cover under the body with its tall wall pointing up.</li>
           <li>Push the motor's white plug down through the cover's <b>rectangular</b> hole, from the top side.</li>
-          <li>Pull the cable through until about 10 cm hangs out underneath. Coil the rest loosely beside the motor.</li>
+          <li>Pull the cable through until about 12 cm hangs out underneath. Coil the rest loosely beside the motor.</li>
         </ol>
       </div>
       <figure><img src="img/cover_top_a.png" alt="Bottom cover, top side"></figure>
@@ -763,163 +778,209 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
 
 <!-- ======================= F BASE ======================= -->
 <section class="sheet" id="F">
-  <h2><span class="letter">F</span>Put the electronics into the base</h2>
-  <p class="intro">All the boards are now joined by wires, so move them as one bundle and <b>never pull on a wire</b>. Keep the battery unplugged until F.8. The order matters: the charger goes in before the USB-C jack, because the jack sits right above the charger and stops it from lifting out.</p>
+  <h2><span class="letter">F</span>Put the electronics on the insert</h2>
+  <p class="intro">Everything goes onto the insert while it stands in the open on your table; the base comes last. All the boards are joined by wires now, so move them as one bundle and <b>never pull on a wire</b>. Keep the battery unplugged until F.8. "Left" and "right" are as seen from the button side.</p>
 
   <div class="step compact" id="F1">
-    <div class="step-h"><span class="code">F.1</span><h3>Button</h3><span class="time">5 min</span></div>
+    <div class="step-h"><span class="code">F.1</span><h3>Battery</h3><span class="time">5 min</span></div>
     <div class="cols">
-      <ol>
-        <li>Unplug the socket from the button and unscrew the button's nut.</li>
-        <li>From <b>outside</b>, push the button into the front hole.</li>
-        <li>From inside, screw the nut on: finger-tight, then a quarter turn with pliers.</li>
-        <li>Plug the socket back onto the button.</li>
-      </ol>
-      <figure><img src="img/base_step1_a.png" alt="Button fitted"></figure>
+      <div>
+        <div class="box need"><b class="t">You need</b>The battery and two strips of double-sided tape, about 4 cm each (foam mounting tape up to 1 mm thick, or thin tape).</div>
+        <ol>
+          <li>Stick the two strips upright on the inside of the insert's <b>left</b> wall. Peel off the backing.</li>
+          <li>Hold the battery with its wire end toward the <b>back</b>. Lower it between the wall and the bean tube, without touching the tape yet, until it stands on the floor.</li>
+          <li>Press it onto the tape for 10 seconds. Support the wall from outside with your fingers.</li>
+        </ol>
+        <div class="box warn"><b class="t">Taking it out later</b>Saw through the tape with dental floss or fishing line. Never lever the battery out with a screwdriver or knife: a punctured battery can catch fire.</div>
+      </div>
+      <figure><img src="img/ins_1_battery.png" alt="Battery taped to the left wall"></figure>
     </div>
   </div>
 
   <div class="step compact" id="F2">
-    <div class="step-h"><span class="code">F.2</span><h3>Charger (TP4056)</h3><span class="time">5 min</span></div>
+    <div class="step-h"><span class="code">F.2</span><h3>Boost board (MT3608)</h3><span class="time">5 min</span></div>
     <div class="cols">
       <div>
+        <p>It goes on the outside of the left wall: parts facing out, <b>VIN</b> end toward the back, brass screw on top.</p>
         <ol>
-          <li>Hold the charger with its parts facing the middle of the base and its own USB-C socket on the <b>right</b>.</li>
-          <li>Lower it against the <b>back</b> wall: its left end (B+, B−) slides down the slot in the left post, and its USB-C socket slides down the channel in the right post.</li>
-          <li>Push it down until it stands on the floor. Its own USB-C socket isn't used.</li>
+          <li>Rest it on the two small shelves and hook its <b>back</b> end under the two lips.</li>
+          <li>Press its <b>front</b> end toward the wall until the arm clicks over it.</li>
         </ol>
-        <div class="box check"><b class="t">Check</b>The charger can't tip forward or fall out. A little wiggle is fine.</div>
-        <div class="box tip"><b class="t">Won't go down?</b>A wire or joint on an end pad is touching a post. Bend the wire toward the middle of the board.</div>
+        <div class="box check"><b class="t">Check</b>Pull gently on the front end: it stays in.</div>
+        <div class="box tip"><b class="t">Won't go under the lips?</b>A joint is in the way: melt it flatter, or bend its wire toward the middle of the board.</div>
       </div>
-      <figure><img src="img/base_step2_a.png" alt="Charger fitted"></figure>
+      <figure><img src="img/ins_2_boost.png" alt="Boost board clipped to the left wall"></figure>
     </div>
   </div>
 
   <div class="step compact" id="F3">
-    <div class="step-h"><span class="code">F.3</span><h3>USB-C jack</h3><span class="time">10 min</span></div>
+    <div class="step-h"><span class="code">F.3</span><h3>Charger (TP4056)</h3><span class="time">5 min</span></div>
     <div class="cols">
       <div>
+        <p>It stands upright at the back right: parts facing the back, its own USB-C socket pointing <b>down</b>.</p>
         <ol>
-          <li>From <b>outside</b>, feed the jack's plug and wires through the back hole, then push the jack in after them. If the cap has a ring, it goes on the jack's thread, outside the wall.</li>
-          <li>From inside, slide the nut over the plug and wires and screw it onto the jack: finger-tight plus a quarter turn.</li>
-          <li>Click the jack's plug into J3.</li>
+          <li>Slide the edge next to the bean tube under the long lip.</li>
+          <li>Press the other edge in until the arm clicks over it.</li>
         </ol>
+        <p>The charger's own USB-C socket isn't used.</p>
       </div>
-      <figure><img src="img/base_step3_a.png" alt="USB-C jack fitted"></figure>
+      <figure><img src="img/ins_3_charger.png" alt="Charger clipped in at the back"></figure>
     </div>
   </div>
 
   <div class="step compact" id="F4">
-    <div class="step-h"><span class="code">F.4</span><h3>Boost board (MT3608)</h3><span class="time">5 min</span></div>
+    <div class="step-h"><span class="code">F.4</span><h3>Nano</h3><span class="time">5 min</span></div>
     <div class="cols">
-      <ol>
-        <li>Slide it into the two slots on the <b>left</b>, parts facing the battery cradle and the <b>VIN</b> end toward the back.</li>
-        <li>The wires run up its back, between the board and the wall.</li>
-      </ol>
-      <figure><img src="img/base_step4_a.png" alt="Boost board fitted"></figure>
+      <div>
+        <p>It goes on the inside of the right wall: USB-C end at the <b>front</b>, the side with the USB-C connector facing the battery.</p>
+        <ol>
+          <li>Lower the USB-C end into the low block near the front.</li>
+          <li>Push the back end down between the two posts until the tongue clicks over its top edge.</li>
+        </ol>
+        <div class="box tip"><b class="t">To take it out</b>Push the tongue away from the board with a fingertip and lift the back end.</div>
+      </div>
+      <figure><img src="img/ins_4_nano.png" alt="Nano sliding down into its posts"></figure>
     </div>
   </div>
 
   <div class="step compact" id="F5">
-    <div class="step-h"><span class="code">F.5</span><h3>Nano</h3><span class="time">5 min</span></div>
+    <div class="step-h"><span class="code">F.5</span><h3>Motor driver (ULN2003)</h3><span class="time">5 min</span></div>
     <div class="cols">
-      <ol>
-        <li>Slide the Nano into its slots to the right of the battery cradle: <b>USB-C toward the back</b>, the side with the USB-C facing the right wall.</li>
-        <li>Its bottom edge drops between two low rails on the floor.</li>
-      </ol>
-      <figure><img src="img/base_step5_a.png" alt="Nano fitted"></figure>
+      <div>
+        <p>It goes on the outside of the right wall: chip, lights and white socket facing out, its two power pins at the <b>bottom</b>.</p>
+        <ol>
+          <li>Slide it straight down between the two posts until the wide tongue clicks over its top edge.</li>
+        </ol>
+        <div class="box check"><b class="t">Check</b>Neither board can lift out by itself.</div>
+        <div class="box tip"><b class="t">To take it out</b>Push the tongue inward, away from the board, and lift.</div>
+      </div>
+      <figure><img src="img/ins_5_driver.png" alt="Motor driver sliding down into its posts"></figure>
     </div>
   </div>
 
   <div class="step compact" id="F6">
-    <div class="step-h"><span class="code">F.6</span><h3>Motor driver (ULN2003)</h3><span class="time">5 min</span></div>
-    <div class="cols">
-      <ol>
-        <li>Slide it into the slots against the <b>right</b> wall: chip, lights and white motor socket facing the middle, its two power pins at the <b>bottom</b>.</li>
-        <li>Keep the space in front of the white socket free: the motor plug goes there in G.1.</li>
-      </ol>
-      <figure><img src="img/base_step6_a.png" alt="Motor driver fitted"></figure>
-    </div>
-  </div>
-
-  <div class="step" id="F7">
-    <div class="step-h"><span class="code">F.7</span><h3>Tidy the wires</h3><span class="time">10 min</span></div>
+    <div class="step-h"><span class="code">F.6</span><h3>Capacitor</h3><span class="time">2 min</span></div>
     <div class="cols">
       <div>
         <ol>
-          <li>Tuck the wires and the capacitor into the free spaces: above the boost board, around the button, and above the Nano.</li>
-          <li>Keep everything at least <b>1 cm below the top edge</b> of the base: the body slides 1 cm into it.</li>
-          <li>Nothing may lie where the battery goes (the cradle) or on top of the ULN2003.</li>
+          <li>Stick a piece of double-sided tape on the floor at the front, between the two low walls.</li>
+          <li>Press the capacitor onto it, with its legs and wires toward the bean tube.</li>
         </ol>
-        <div class="box check"><b class="t">Check</b>The battery cradle is empty and free, and no wire sticks up above the base's rim minus 1 cm.</div>
+        <div class="box check"><b class="t">Check</b>The taped-up legs can't touch each other or any board.</div>
       </div>
-      <figure><img src="img/base_layout.png" alt="Base map"></figure>
+      <figure><img src="img/ins_6_cap.png" alt="Capacitor taped to the floor"></figure>
     </div>
   </div>
 
-  <div class="step compact" id="F8">
-    <div class="step-h"><span class="code">F.8</span><h3>Battery</h3><span class="time">5 min</span></div>
+  <div class="step compact" id="F7">
+    <div class="step-h"><span class="code">F.7</span><h3>Button and USB-C jack</h3><span class="time">10 min</span></div>
     <div class="cols">
       <div>
-        <div class="box need"><b class="t">You need</b>The battery and about 4 cm of double-sided tape, 1 cm wide (foam mounting tape up to 1 mm thick, or thin tape).</div>
+        <p><b>Button</b> (front panel). Unplug its wire socket and unscrew its nut first.</p>
         <ol>
-          <li>Make sure the button is <b>out</b> (off).</li>
-          <li>Plug the battery into J1.</li>
-          <li>Stick the tape along one of the battery's two <b>long, narrow edges</b> and peel off the backing.</li>
-          <li>Lower the battery into its cradle, standing on the taped edge, with its wire end toward the <b>back</b>. Press it down firmly for 10 seconds.</li>
+          <li>From outside, push the button <b>halfway</b> into the hole.</li>
+          <li>From inside, slip the nut over its back end.</li>
+          <li>Push the wire socket onto the button.</li>
+          <li>Push the button all the way in and tighten the nut: finger-tight, then a quarter turn with pliers.</li>
         </ol>
-        <div class="box warn"><b class="t">Taking it out later</b>Rock it gently and pull it straight up. Never lever it out with a screwdriver or knife: a punctured battery can catch fire.</div>
+        <p><b>USB-C jack</b> (back panel).</p>
+        <ol>
+          <li>From outside, feed its plug and wires through the hole, then push the jack in. If the cap has a ring, it goes on the thread, outside the panel.</li>
+          <li>Slide the nut over the plug and wires and tighten it the same way.</li>
+          <li>Click the plug into J3 and tuck it under the jack.</li>
+        </ol>
       </div>
-      <figure><img src="img/base_step7_a.png" alt="Battery fitted"></figure>
+      <figure><img src="img/ins_7_panels.png" alt="Side view: button and USB-C jack in their panels"></figure>
     </div>
+  </div>
+
+  <div class="step newpage" id="F8">
+    <div class="step-h"><span class="code">F.8</span><h3>Tidy the wires and test</h3><span class="time">10 min</span></div>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Make sure the button is <b>out</b> (off). Plug the battery into J1 and tuck J1 into the corner behind the battery.</li>
+          <li>Lay the wires inside the insert, over the top of the battery or round its ends.</li>
+          <li>Press the button: the light ring and the Nano's small light turn on, so nothing came loose. Press it again to switch off.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box check"><b class="t">Check: no wire may</b>
+          <ul style="margin:4px 0 0">
+            <li>stick out past the edge of the round floor (it would get pinched against the base),</li>
+            <li>hang under the floor,</li>
+            <li>stand higher than the top of the bean tube, or lie across its opening.</li>
+          </ul></div>
+      </div>
+    </div>
+    <figure><img src="img/ins_8_wired.png" alt="The finished insert with all wires" style="max-width:1050px;margin:10px auto 0"><figcaption>One good way to lead the wires. Yours can run differently, as long as the check passes. J1 and J3 aren't shown.</figcaption></figure>
   </div>
 </section>
 
 <!-- ======================= G JOIN ======================= -->
 <section class="sheet" id="G">
-  <h2><span class="letter">G</span>Join the base and the body</h2>
+  <h2><span class="letter">G</span>Put it together</h2>
 
-  <div class="step" id="G1">
+  <div class="step compact" id="G1">
     <div class="step-h"><span class="code">G.1</span><h3>Plug in the motor</h3><span class="time">5 min</span></div>
     <div class="cols">
       <div>
         <ol>
-          <li>Hold the body just above the base.</li>
-          <li>Plug the motor's white plug (hanging out of the cover) into the ULN2003's white socket.</li>
-          <li>Tuck the spare cable into the space above the Nano.</li>
+          <li>Lay the finished body on its side right next to the insert, with its cover facing the insert. (Upside down, the disk would slip off its shaft.)</li>
+          <li>Push the motor's white plug (hanging out of the cover) all the way into the driver's white socket. Hold the insert from the other side while you push.</li>
+          <li>Press the button: the light ring turns on and the motor turns. Press it again to stop.</li>
         </ol>
+        <div class="box tip"><b class="t">Something doesn't work?</b>Everything is still in the open, so now is the time to find it: see H.4.</div>
       </div>
-      <figure><img src="img/twist_joint_a.png" alt="Body held just above the base"></figure>
+      <figure><img src="img/motor_plug.png" alt="Motor plug going into the motor driver"></figure>
     </div>
   </div>
 
   <div class="step" id="G2">
-    <div class="step-h"><span class="code">G.2</span><h3>Twist-lock the base onto the body</h3><span class="time">5 min</span></div>
+    <div class="step-h"><span class="code">G.2</span><h3>Slide the insert into the base</h3><span class="time">5 min</span></div>
     <div class="cols">
-      <figure><img src="img/body_notch_a.png" alt="Widest notch on the body"><figcaption>The body seen from behind.</figcaption></figure>
-      <figure><img src="img/base_tab_a.png" alt="Wide tab inside the base"><figcaption>The base seen from the front, looking in.</figcaption></figure>
+      <div>
+        <ol>
+          <li>Stand the base on the table. Inside its rim are two small tabs: turn that side toward you. This is the front.</li>
+          <li>Hold the insert by the button and the USB-C jack, with the button toward you, and lower it: its two panels slide down the two slits. The motor cable comes out over the rim.</li>
+          <li>Look all the way round: no wire may be caught between the insert and the base.</li>
+          <li>Push down on the two panels until both arms click.</li>
+        </ol>
+        <div class="box check"><b class="t">Check</b>Lift the insert gently by the button: the base comes with it.</div>
+        <div class="box tip"><b class="t">To take it out</b>Hold the base down, grip the button and the USB-C jack, and pull straight up. It takes a firm pull (about 2–3 kg) until the arms let go.</div>
+      </div>
+      <figure><img src="img/slide_in.png" alt="Insert sliding into the base"></figure>
+    </div>
+  </div>
+
+  <div class="step newpage" id="G3">
+    <div class="step-h"><span class="code">G.3</span><h3>Twist-lock the base onto the body</h3><span class="time">5 min</span></div>
+    <div class="cols">
+      <figure><img src="img/body_notch_a.png" alt="Widest notch on the body"><figcaption>The body seen from behind and below.</figcaption></figure>
+      <figure><img src="img/base_tab_a.png" alt="Wide tab above the USB-C jack"><figcaption>The base seen from the front, looking in.</figcaption></figure>
     </div>
     <div class="cols" style="margin-top:10px">
       <div>
         <ol>
-          <li>Find the <b>widest of the three notches</b> in the bottom edge of the body (top-left picture), and the <b>wide tab</b> inside the base's rim, right above the USB-C hole (top-right picture).</li>
-          <li>Stand the base on the table with the button facing you.</li>
-          <li>Lower the body onto it so that the widest notch sits right above the wide tab. The other two tabs now line up with the other two notches.</li>
+          <li>Find the <b>widest of the three notches</b> in the bottom edge of the body (left picture), and the <b>wide tab</b> on the insert's back panel, right above the USB-C jack (right picture).</li>
+          <li>Stand the base on the table with the button facing you. Hold the body upright above it, and tuck the motor cable into the space above the button.</li>
+          <li>Lower the body onto the base so that the widest notch sits right above the wide tab. The two small tabs now line up with the other two notches.</li>
           <li>Push the body straight down into the base until it stops (about 1 cm). If it won't go down, lift it and turn it a little: it only goes down in one position.</li>
           <li>Hold the body still with one hand. With the other, turn the base a short way (about 20°) so the button moves to <b>your right</b>, until it stops.</li>
         </ol>
-        <div class="box tip"><b class="t">To take it apart</b>Turn the base back (the button moves left) and pull the two halves apart.</div>
+        <div class="box tip"><b class="t">To take it apart</b>Turn the base back (the button moves left) and pull the two halves apart. The motor cable still joins them.</div>
         <div class="box check"><b class="t">Check</b>Lift the feeder by the body: the base stays on.</div>
       </div>
       <figure><img src="img/twist_lock.png" alt="Twist-lock seen from above"></figure>
     </div>
   </div>
 
-  <div class="step compact" id="G3">
-    <div class="step-h"><span class="code">G.3</span><h3>Final test</h3><span class="time">5 min</span></div>
+  <div class="step compact" id="G4">
+    <div class="step-h"><span class="code">G.4</span><h3>Final test</h3><span class="time">5 min</span></div>
     <div class="cols">
       <div>
         <ol>
+          <li>Look into the hopper: the disk must still be pushed all the way down on its shaft.</li>
           <li>Press the button. The light ring turns on and the disk starts turning.</li>
           <li>Drop about 10 beans into the hopper. They should come out of the bottom of the base, a bean or two per notch, about one notch per second.</li>
           <li>Press the button to stop.</li>
@@ -929,8 +990,8 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
     </div>
   </div>
 
-  <div class="step" id="G4">
-    <div class="step-h"><span class="code">G.4</span><h3>Put it on the grinder</h3><span class="time">1 min</span></div>
+  <div class="step" id="G5">
+    <div class="step-h"><span class="code">G.5</span><h3>Put it on the grinder</h3><span class="time">1 min</span></div>
     <p>Set the feeder on top of the DF64 Gen 2 in place of the hopper. It sits the same way the original hopper did, and it can face any direction.</p>
   </div>
 </section>
@@ -972,7 +1033,8 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
           <tr><td><code>BATTERY_CHECK</code></td><td>false</td><td><code>true</code> once R1 and R2 are fitted (C.11).</td></tr>
           <tr><td><code>UNJAM_EVERY_STEPS</code></td><td>0</td><td>For example 2038: back off briefly every half turn to free stuck beans.</td></tr>
         </table>
-        <p><b>To upload a change:</b> switch off, twist off the base, lift the Nano partly out of its slots, plug in the USB-C cable and upload as in B.3.</p>
+        <p><b>To upload a change:</b> switch off, twist off the base (G.3) and pull the insert out (G.2). Plug the USB-C cable into the Nano and upload as in B.3.</p>
+        <figure><img src="img/nano_usb.png" alt="USB-C cable plugged into the Nano on the insert" style="max-height:2.5in;width:auto;max-width:100%;margin:0 auto"></figure>
       </div>
     </div>
   </div>
@@ -989,10 +1051,12 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
       <tr><td>Beans jam</td><td>Try <code>DIRECTION = -1</code>, or <code>UNJAM_EVERY_STEPS = 2038</code> (H.3). Very large beans may not fit the 13 mm notches.</td></tr>
       <tr><td>No charging with a USB-C-to-C cable</td><td>The jack needs CC resistors (C.2). A USB-A-to-C cable works meanwhile.</td></tr>
       <tr><td>Base gets too hot while charging</td><td>Unplug. Advanced fix: replace the charger board's tiny resistor marked <b>122</b> (1.2 kΩ, next to the chip) with a 2.4 kΩ one (<b>242</b>). That halves the charging current and the heat; a full charge then takes about 4½ hours.</td></tr>
-      <tr><td>A board won't slide into its slots after soldering</td><td>A joint or wire is hitting a post: melt the joint flatter or move the wire toward the middle of the board. If needed, trim the post's inner edge carefully with a craft knife.</td></tr>
-      <tr><td>A board is loose in its slots</td><td>Fold a small piece of paper into the slot, or add a tiny dab of hot glue.</td></tr>
+      <tr><td>A board won't clip in</td><td>A joint or wire is hitting a post or lip: melt the joint flatter, or bend the wire toward the middle of the board. The boost board's wires must be on its parts side (C.1). Compare the board with the size table in A.1.</td></tr>
+      <tr><td>A board is loose in its clip</td><td>Stick a small piece of double-sided tape behind it.</td></tr>
+      <tr><td>The insert won't go into the base</td><td>Button on the side with the two small tabs (G.2)? Lift the insert out and look for a wire sticking out past the round floor.</td></tr>
+      <tr><td>The insert doesn't click</td><td>Something is under its floor, usually a wire. Otherwise push harder, on the two panels.</td></tr>
       <tr><td>Upload says "not in sync"</td><td>Tools → Processor → ATmega328P (Old Bootloader).</td></tr>
-      <tr><td>Base won't twist on</td><td>Widest notch over the wide tab, body pushed fully down, then turn the base so the button moves right (G.2).</td></tr>
+      <tr><td>Base won't twist on</td><td>Widest notch over the wide tab, body pushed fully down, then turn the base so the button moves right (G.3). Is the insert clicked all the way down?</td></tr>
     </table>
   </div>
 
