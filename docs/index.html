@@ -321,10 +321,10 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
 <!-- ======================= A PRINT ======================= -->
 <section class="sheet" id="A">
   <h2><span class="letter">A</span>Print the parts</h2>
-  <p class="intro">About 5 hours of printing. <b>Printed an earlier version?</b> You only need the new base and the insert: use <code>print/New_Base_and_Insert_P1S.3mf</code> (2 h 10 min, 77 g). The body, cover and disk haven't changed.</p>
+  <p class="intro">About 5 hours of printing. <b>Printed an earlier version?</b> Look into your electronics base. If it's an <b>empty cup</b> with two slits, print only the new insert: <code>print/Electronics_Insert_P1S.3mf</code> (1 h 25 min, 35 g). If it has <b>posts</b> inside, print the new base and insert: <code>print/New_Base_and_Insert_P1S.3mf</code> (2 h 20 min, 78 g). The body, cover and disk haven't changed.</p>
 
   <div class="step" id="A1">
-    <div class="step-h"><span class="code">A.1</span><h3>Print the parts</h3><span class="time">5 h 5 min (printer)</span></div>
+    <div class="step-h"><span class="code">A.1</span><h3>Print the parts</h3><span class="time">5 h 10 min (printer)</span></div>
     <figure style="margin-bottom:10px"><img src="img/printed_parts.png" alt="The five printed parts" class="partsrow"></figure>
     <div class="cols narrowfig">
       <div>
@@ -332,7 +332,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <ol>
           <li>Open the 3MF file in <b>Bambu Studio</b>. It is set up for a <b>P1S</b>, 0.4 mm nozzle, 0.20 mm layers, Bambu PLA Basic, and the smooth PEI (High Temp) plate.</li>
           <li>In <b>Project Filaments</b>, pick the AMS slot with your PLA. If more than one filament is listed, make every part use the same one.</li>
-          <li>Click <b>Slice plate</b>: about 5 h 5 min and 180 g.</li>
+          <li>Click <b>Slice plate</b>: about 5 h 10 min and 181 g.</li>
           <li>Click <b>Print plate</b>, choose your printer and start.</li>
         </ol>
         <p>Two panels of the insert show on the outside of the base: print both in the same colour, or not, if you like the contrast.</p>
@@ -342,12 +342,12 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <div class="box warn"><b class="t">Measure your boards first (2 min)</b>The clips on the insert fit these sizes. Sellers' boards vary, so check yours before printing:
           <table style="margin:8px 0 2px;background:#fff" class="sizes">
             <tr><th>Board</th><th>Length</th><th>Width</th></tr>
-            <tr><td>Boost (MT3608)</td><td>36.3–37.6 mm</td><td>16.5–17.7 mm</td></tr>
-            <tr><td>Nano (without USB-C)</td><td>42–43.8 mm</td><td>17.3–18.3 mm</td></tr>
-            <tr><td>Motor driver (ULN2003)</td><td>34–35.6 mm</td><td>31–32.3 mm</td></tr>
+            <tr><td>Boost (MT3608)</td><td>36–37.7 mm</td><td>16.5–17.7 mm</td></tr>
+            <tr><td>Nano (without USB-C)</td><td>42–43.7 mm</td><td>17.3–18.3 mm</td></tr>
+            <tr><td>Motor driver (ULN2003)</td><td>34–35.5 mm</td><td>31–32.3 mm</td></tr>
             <tr><td>Charger (without USB-C)</td><td>26.7 mm</td><td>17.15 mm</td></tr>
           </table>
-          The bare boards may be up to 1.7 mm thick. The battery is taped, so its size isn't critical.</div>
+          Thickness of the bare boards: 1.2–1.7 mm; charger 0.9–1.1 mm. The battery is taped, so its size isn't critical.</div>
         <div class="box tip"><b class="t">Another printer?</b>Use the STL files in <code>stl/</code>, as they are (already flat side down): 0.2 mm layers, 15 % infill. Walls: <b>4 for the insert</b>, 3 for the base, 2–3 for the rest, so the clips and thin walls print solid. Tree supports <b>on build plate only</b> for the main body and the base; no supports for the insert, the cover and the disk.</div>
       </div>
     </div>
@@ -361,7 +361,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <ol>
           <li><b>Main body:</b> the supports are inside, under the sloped floor and in the bean chute. Reach in from the bottom with pliers, wiggle each piece and pull it out.</li>
           <li><b>Electronics base:</b> turn it upside down and pull the supports out of the ring-shaped groove on the underside.</li>
-          <li><b>Electronics insert:</b> it has no supports. Snip off any thin strings with the flush cutters, and check that the two narrow slits beside each of the two wide spring tongues are open (if not, run a craft knife down them).</li>
+          <li><b>Electronics insert:</b> it has no supports. Snip off any thin strings with the flush cutters, and check that the narrow gaps around the spring clips are open (if not, run a craft knife down them).</li>
         </ol>
         <div class="box check"><b class="t">Check</b>Drop a coffee bean into the round hole in the hopper floor (picture). It must fall straight out of the bottom of the body without catching.</div>
       </div>
@@ -454,7 +454,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <ol>
           <li>Clip each bare board onto the insert once, as shown in F.2 to F.5, to see where it goes and which way it faces.</li>
           <li>Look at where the pads you'll use end up (see the wiring pictures in C.4 to C.10).</li>
-          <li>Take the boards off again. <b>Boost and charger:</b> push the clip arm away with a fingernail. <b>Nano and motor driver:</b> push the wide tongue away from the board and lift the board.</li>
+          <li>Take the boards off again. <b>Boost:</b> push the two arms apart and tip the board's top edge outward. <b>Charger:</b> push its arm away with a fingernail. <b>Nano and motor driver:</b> push both clips away from the board and lift it. (Section F shows how the clips work.)</li>
         </ol>
         <p><b>Which side of each board the wires go on:</b></p>
         <table>
@@ -797,19 +797,35 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
     </div>
   </div>
 
+  <div class="step compact" id="Fclips">
+    <div class="step-h"><h3>How the clips hold the boards (F.2 to F.5)</h3></div>
+    <div class="cols">
+      <div>
+        <ul>
+          <li>Each clip is a springy arm. It keeps <b>pressing</b> on the board and <b>hooks</b> over its edge, so the board can't rattle or slip out.</li>
+          <li><b>Going in:</b> push firmly until every clip of that board clicks. The boost board, the Nano and the motor driver have one at each end, the charger has one on its side.</li>
+          <li><b>Coming out:</b> push the clips away from the board, then take it out.</li>
+        </ul>
+        <div class="box warn"><b class="t">Bend them gently</b>A clip only needs to move about 3 mm. Printed plastic can snap if you bend it much further.</div>
+      </div>
+      <figure><img src="img/clip_cut.png" alt="Cut through a clip: it presses the board from behind and hooks over its top edge" style="max-height:2.55in;width:auto;max-width:100%;margin:0 auto"></figure>
+    </div>
+  </div>
+
   <div class="step compact" id="F2">
     <div class="step-h"><span class="code">F.2</span><h3>Boost board (MT3608)</h3><span class="time">5 min</span></div>
     <div class="cols">
       <div>
         <p>It goes on the outside of the left wall: parts facing out, <b>VIN</b> end toward the back, brass screw on top.</p>
         <ol>
-          <li>Rest it on the two small shelves and hook its <b>back</b> end under the two lips.</li>
-          <li>Press its <b>front</b> end toward the wall until the arm clicks over it.</li>
+          <li>Stand its <b>bottom edge</b> in the two grooves, with the board leaning outward.</li>
+          <li>Push its <b>top edge</b> toward the wall until the arms at both ends click over it.</li>
         </ol>
-        <div class="box check"><b class="t">Check</b>Pull gently on the front end: it stays in.</div>
-        <div class="box tip"><b class="t">Won't go under the lips?</b>A joint is in the way: melt it flatter, or bend its wire toward the middle of the board.</div>
+        <div class="box check"><b class="t">Check</b>Pull gently on the top edge at both ends: it stays in.</div>
+        <div class="box tip"><b class="t">An arm won't click?</b>A joint is in the way: melt it flatter, or bend its wire toward the middle of the board.</div>
+        <div class="box tip"><b class="t">To take it out</b>Push the two arms apart, away from the board, and tip its top edge outward.</div>
       </div>
-      <figure><img src="img/ins_2_boost.png" alt="Boost board clipped to the left wall"></figure>
+      <figure><img src="img/ins_2_boost.png" alt="Boost board standing in its grooves, leaning outward"></figure>
     </div>
   </div>
 
@@ -834,10 +850,10 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
       <div>
         <p>It goes on the inside of the right wall: USB-C end at the <b>front</b>, the side with the USB-C connector facing the battery.</p>
         <ol>
-          <li>Lower the USB-C end into the low block near the front.</li>
-          <li>Push the back end down between the two posts until the tongue clicks over its top edge.</li>
+          <li>Lower it straight down with its back against the two clips. At the front its bottom edge goes into the low block, at the back between the lips of the post.</li>
+          <li>Press down on both ends until <b>both</b> clips click over its top edge. Where your finger doesn't fit, use the blunt end of a pen.</li>
         </ol>
-        <div class="box tip"><b class="t">To take it out</b>Push the tongue away from the board with a fingertip and lift the back end.</div>
+        <div class="box tip"><b class="t">To take it out</b>Push both clips away from the board and lift it.</div>
       </div>
       <figure><img src="img/ins_4_nano.png" alt="Nano sliding down into its posts"></figure>
     </div>
@@ -849,10 +865,11 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
       <div>
         <p>It goes on the outside of the right wall: chip, lights and white socket facing out, its two power pins at the <b>bottom</b>.</p>
         <ol>
-          <li>Slide it straight down between the two posts until the wide tongue clicks over its top edge.</li>
+          <li>Lower it between the two posts, with its back against the two clips.</li>
+          <li>Press down on both top corners until <b>both</b> clips click over its top edge.</li>
         </ol>
-        <div class="box check"><b class="t">Check</b>Neither board can lift out by itself.</div>
-        <div class="box tip"><b class="t">To take it out</b>Push the tongue inward, away from the board, and lift.</div>
+        <div class="box check"><b class="t">Check</b>Wiggle each of the four boards gently: none of them rattles or lifts out.</div>
+        <div class="box tip"><b class="t">To take it out</b>Push both clips inward, away from the board, and lift it.</div>
       </div>
       <figure><img src="img/ins_5_driver.png" alt="Motor driver sliding down into its posts"></figure>
     </div>
@@ -1051,8 +1068,8 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
       <tr><td>Beans jam</td><td>Try <code>DIRECTION = -1</code>, or <code>UNJAM_EVERY_STEPS = 2038</code> (H.3). Very large beans may not fit the 13 mm notches.</td></tr>
       <tr><td>No charging with a USB-C-to-C cable</td><td>The jack needs CC resistors (C.2). A USB-A-to-C cable works meanwhile.</td></tr>
       <tr><td>Base gets too hot while charging</td><td>Unplug. Advanced fix: replace the charger board's tiny resistor marked <b>122</b> (1.2 kΩ, next to the chip) with a 2.4 kΩ one (<b>242</b>). That halves the charging current and the heat; a full charge then takes about 4½ hours.</td></tr>
-      <tr><td>A board won't clip in</td><td>A joint or wire is hitting a post or lip: melt the joint flatter, or bend the wire toward the middle of the board. The boost board's wires must be on its parts side (C.1). Compare the board with the size table in A.1.</td></tr>
-      <tr><td>A board is loose in its clip</td><td>Stick a small piece of double-sided tape behind it.</td></tr>
+      <tr><td>A board won't clip in</td><td>A joint or wire is hitting a post or lip: melt the joint flatter, or bend the wire toward the middle of the board. The boost board's wires must be on its parts side (C.1). Compare the board with the size table in A.1. The Nano and the motor driver need a firm push on both ends.</td></tr>
+      <tr><td>A board is loose</td><td>Did both of its clips click over the edge? If the board is thinner than the sizes in A.1, stick a small piece of double-sided tape behind it.</td></tr>
       <tr><td>The insert won't go into the base</td><td>Button on the side with the two small tabs (G.2)? Lift the insert out and look for a wire sticking out past the round floor.</td></tr>
       <tr><td>The insert doesn't click</td><td>Something is under its floor, usually a wire. Otherwise push harder, on the two panels.</td></tr>
       <tr><td>Upload says "not in sync"</td><td>Tools → Processor → ATmega328P (Old Bootloader).</td></tr>

@@ -23,7 +23,7 @@ The guide assumes no prior electronics experience. It covers tools, multimeter a
 - **Battery powered with USB-C charging:** 2000 mAh LiPo, TP4056 charger, MT3608 boost to 5 V. About 4 hours of running per charge (roughly 100 doses of 2–3 minutes). The waterproof USB-C port is on the back, away from the coffee.
 - **One-button use:** a 12 mm latching button with an LED ring is the power switch. The motor soft-starts, and stops by itself after 10 minutes if you forget it.
 - **All electronics on one insert:** the boards, the battery, the button and the USB-C jack all go onto a single printed insert, out in the open on your table. You wire and test everything there, then slide the insert into the base until it clicks. To change the code later, pull the insert out and plug a cable into the Nano.
-- **No glue, five printed parts:** the boards clip onto the insert, the bottom cover clicks into the body, and the base twist-locks onto the body (a 20° bayonet with one wide tab, so it only fits one way). Double-sided tape holds the battery, so its exact size doesn't matter.
+- **No glue, five printed parts:** spring clips at both ends press the boards firmly into the insert, the bottom cover clicks into the body, and the base twist-locks onto the body (a 20° bayonet with one wide tab, so it only fits one way). Double-sided tape holds the battery, so its exact size doesn't matter.
 - **Easy to print:** about 5 h and 180 g of PLA on a Bambu Lab P1S. Only the body and the base need supports (tree, build plate only).
 
 ---
@@ -35,7 +35,7 @@ The guide assumes no prior electronics experience. It covers tools, multimeter a
 | [`Coffee_Bean_Slow_Feeder_Build_Guide.pdf`](Coffee_Bean_Slow_Feeder_Build_Guide.pdf) | The illustrated build guide as a PDF. |
 | [`docs/`](docs/) | The same guide as a web page (`index.html`, served with GitHub Pages), its images, and `make_pdf.sh`, which rebuilds the PDF with Google Chrome. |
 | [`BOM_AliExpress.md`](BOM_AliExpress.md) | Parts list with AliExpress links, which option to pick, and the few extra items and tools you need. |
-| [`print/`](print/) | Ready-to-print Bambu Studio projects for a P1S (0.4 mm nozzle, 0.20 mm layers, PLA, walls and supports already set). `Coffee_Bean_Slow_Feeder_P1S.3mf`: all five parts. `New_Base_and_Insert_P1S.3mf`: only the new base and insert, if you printed an earlier version. |
+| [`print/`](print/) | Ready-to-print Bambu Studio projects for a P1S (0.4 mm nozzle, 0.20 mm layers, PLA, walls and supports already set). `Coffee_Bean_Slow_Feeder_P1S.3mf`: all five parts. `Electronics_Insert_P1S.3mf`: only the insert. `New_Base_and_Insert_P1S.3mf`: the base and the insert, if you printed the version from before the insert. |
 | [`stl/`](stl/) | The five printed parts as STL, already oriented flat side down: `01_Main_Body`, `02_Bottom_Cover`, `03_Electronics_Base`, `04_Disk`, `05_Electronics_Insert`. |
 | [`cad/`](cad/) | `Coffee_Bean_Slow_Feeder_printed_parts.step`: the five printed parts in their assembled positions, for editing in any CAD program. |
 | [`firmware/coffee_feeder/`](firmware/coffee_feeder/) | Arduino sketch for the Nano. No extra libraries needed. |
@@ -86,7 +86,8 @@ The settings are at the top of `coffee_feeder.ino`:
 
 ## Changes
 
-- **2026-12-21:** New **electronics insert**. All the boards, the battery, the button and the USB-C jack now go onto one part that you wire and test on the table, then slide into the base until it clicks. The base is now an empty cup with two slits; its posts and the separate charger holder are gone. The wiring list is unchanged, but the boost board's four wires now go on its parts side. The base is 4 mm taller. **Upgrading?** Print only [`New_Base_and_Insert_P1S.3mf`](print/New_Base_and_Insert_P1S.3mf) (about 2 h 10 min); the body, cover and disk didn't change.
+- **2026-12-22:** Better clips on the **electronics insert**. Every board is now held at both ends by springs that keep pressing on it, so nothing rattles, and the hooks reach further over the boards. The motor driver and the Nano get a second clip each. The boost board now goes in differently: stand its bottom edge in two grooves, then push its top edge back until both arms click (guide step F.2). **Already have the insert from 2026-12-21?** Print only [`Electronics_Insert_P1S.3mf`](print/Electronics_Insert_P1S.3mf) (about 1 h 25 min, 35 g) and move the boards over; the base and the wiring didn't change.
+- **2026-12-21:** New **electronics insert**. All the boards, the battery, the button and the USB-C jack now go onto one part that you wire and test on the table, then slide into the base until it clicks. The base is now an empty cup with two slits; its posts and the separate charger holder are gone. The wiring list is unchanged, but the boost board's four wires now go on its parts side. The base is 4 mm taller. **Upgrading?** Print only [`New_Base_and_Insert_P1S.3mf`](print/New_Base_and_Insert_P1S.3mf) (about 2 h 20 min); the body, cover and disk didn't change.
 - **2026-12-13:** The charger holder in the electronics base now fits the real TP4056 USB-C board (26.7 × 17.15 × 0.95 mm). Its B+/B− end slides into a slot, and its own USB-C socket slides down a channel. The battery is now held down with double-sided tape. **If you printed the electronics base before this date, reprint it.** The other parts didn't change.
 - **2026-12-12:** First release.
 
