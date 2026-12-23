@@ -324,15 +324,15 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
   <p class="intro">About 5 hours of printing. <b>Printed an earlier version?</b> Look into your electronics base. If it's an <b>empty cup</b> with two slits, print only the new insert: <code>print/Electronics_Insert_P1S.3mf</code> (1 h 25 min, 35 g). If it has <b>posts</b> inside, print the new base and insert: <code>print/New_Base_and_Insert_P1S.3mf</code> (2 h 20 min, 78 g). The body, cover and disk haven't changed.</p>
 
   <div class="step" id="A1">
-    <div class="step-h"><span class="code">A.1</span><h3>Print the parts</h3><span class="time">5 h 10 min (printer)</span></div>
+    <div class="step-h"><span class="code">A.1</span><h3>Print the parts</h3><span class="time">5 h 15 min (printer)</span></div>
     <figure style="margin-bottom:10px"><img src="img/printed_parts.png" alt="The five printed parts" class="partsrow"></figure>
     <div class="cols narrowfig">
       <div>
         <div class="box need"><b class="t">You need</b>The printer, at least 190 g of PLA, and the file <code>print/Coffee_Bean_Slow_Feeder_P1S.3mf</code> from the project (download in B.2).</div>
         <ol>
           <li>Open the 3MF file in <b>Bambu Studio</b>. It is set up for a <b>P1S</b>, 0.4 mm nozzle, 0.20 mm layers, Bambu PLA Basic, and the smooth PEI (High Temp) plate.</li>
-          <li>In <b>Project Filaments</b>, pick the AMS slot with your PLA. If more than one filament is listed, make every part use the same one.</li>
-          <li>Click <b>Slice plate</b>: about 5 h 10 min and 181 g.</li>
+          <li>In <b>Project Filaments</b>, pick the AMS slot with your PLA. If more than one filament is listed, make every part use the same one. Use a standard PLA like PLA Basic, not a matte one: matte PLA is only about half as strong where the insert's clips bend.</li>
+          <li>Click <b>Slice plate</b>: about 5 h 15 min and 181 g.</li>
           <li>Click <b>Print plate</b>, choose your printer and start.</li>
         </ol>
         <p>Two panels of the insert show on the outside of the base: print both in the same colour, or not, if you like the contrast.</p>
@@ -342,12 +342,12 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <div class="box warn"><b class="t">Measure your boards first (2 min)</b>The clips on the insert fit these sizes. Sellers' boards vary, so check yours before printing:
           <table style="margin:8px 0 2px;background:#fff" class="sizes">
             <tr><th>Board</th><th>Length</th><th>Width</th></tr>
-            <tr><td>Boost (MT3608)</td><td>36–37.7 mm</td><td>16.5–17.7 mm</td></tr>
+            <tr><td>Boost (MT3608)</td><td>36–37.3 mm</td><td>16.5–17.6 mm</td></tr>
             <tr><td>Nano (without USB-C)</td><td>42–43.7 mm</td><td>17.3–18.3 mm</td></tr>
             <tr><td>Motor driver (ULN2003)</td><td>34–35.5 mm</td><td>31–32.3 mm</td></tr>
             <tr><td>Charger (without USB-C)</td><td>26.7 mm</td><td>17.15 mm</td></tr>
           </table>
-          Thickness of the bare boards: 1.2–1.7 mm; charger 0.9–1.1 mm. The battery is taped, so its size isn't critical.</div>
+          Thickness of the bare boards: 1.2–1.7 mm (boost: 1.0–1.7 mm, charger: 0.9–1.1 mm). The battery is taped, so its size isn't critical.</div>
         <div class="box tip"><b class="t">Another printer?</b>Use the STL files in <code>stl/</code>, as they are (already flat side down): 0.2 mm layers, 15 % infill. Walls: <b>4 for the insert</b>, 3 for the base, 2–3 for the rest, so the clips and thin walls print solid. Tree supports <b>on build plate only</b> for the main body and the base; no supports for the insert, the cover and the disk.</div>
       </div>
     </div>
@@ -1069,7 +1069,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
       <tr><td>No charging with a USB-C-to-C cable</td><td>The jack needs CC resistors (C.2). A USB-A-to-C cable works meanwhile.</td></tr>
       <tr><td>Base gets too hot while charging</td><td>Unplug. Advanced fix: replace the charger board's tiny resistor marked <b>122</b> (1.2 kΩ, next to the chip) with a 2.4 kΩ one (<b>242</b>). That halves the charging current and the heat; a full charge then takes about 4½ hours.</td></tr>
       <tr><td>A board won't clip in</td><td>A joint or wire is hitting a post or lip: melt the joint flatter, or bend the wire toward the middle of the board. The boost board's wires must be on its parts side (C.1). Compare the board with the size table in A.1. The Nano and the motor driver need a firm push on both ends.</td></tr>
-      <tr><td>A board is loose</td><td>Did both of its clips click over the edge? If the board is thinner than the sizes in A.1, stick a small piece of double-sided tape behind it.</td></tr>
+      <tr><td>A board is loose</td><td>Did both of its clips click over the edge? If it still moves, take it out and stick double-sided foam tape behind the middle of the board. Stack it just thick enough that you have to press the board in (about 2 mm for the boost board).</td></tr>
       <tr><td>The insert won't go into the base</td><td>Button on the side with the two small tabs (G.2)? Lift the insert out and look for a wire sticking out past the round floor.</td></tr>
       <tr><td>The insert doesn't click</td><td>Something is under its floor, usually a wire. Otherwise push harder, on the two panels.</td></tr>
       <tr><td>Upload says "not in sync"</td><td>Tools → Processor → ATmega328P (Old Bootloader).</td></tr>
