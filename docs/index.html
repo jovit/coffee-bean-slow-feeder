@@ -670,7 +670,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
           <li>Plug the battery into J1.</li>
           <li>Press the button so it stays in.</li>
         </ol>
-        <div class="box check"><b class="t">You should see</b>The light ring turns on. About half a second later the motor shaft starts turning slowly (about 12 turns per minute), and the four small lights on the ULN2003 flicker.</div>
+        <div class="box check"><b class="t">You should see</b>The light ring turns on. About half a second later the motor shaft starts turning slowly (about 12 turns per minute), and the four small lights on the ULN2003 light up.</div>
         <ol start="4">
           <li>Press the button again: everything stops.</li>
         </ol>
@@ -1044,9 +1044,10 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
         <p>The settings are at the top of <code>coffee_feeder.ino</code>:</p>
         <table>
           <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
-          <tr><td><code>DISK_RPM</code></td><td>12</td><td>Disk speed. Above about 14 the motor may skip.</td></tr>
+          <tr><td><code>DISK_RPM</code></td><td>12</td><td>Disk speed. Slower is quieter. Above about 14 the motor may skip.</td></tr>
           <tr><td><code>DIRECTION</code></td><td>1</td><td>Set to −1 to turn the other way.</td></tr>
           <tr><td><code>AUTO_STOP_MINUTES</code></td><td>10</td><td>Stop if left on; 0 = never.</td></tr>
+          <tr><td><code>MOTOR_BOOST</code></td><td>0.0</td><td>0 = quietest. Up to 0.5 = stronger, but louder.</td></tr>
           <tr><td><code>BATTERY_CHECK</code></td><td>false</td><td><code>true</code> once R1 and R2 are fitted (C.11).</td></tr>
           <tr><td><code>UNJAM_EVERY_STEPS</code></td><td>0</td><td>For example 2038: back off briefly every half turn to free stuck beans.</td></tr>
         </table>
@@ -1065,7 +1066,7 @@ code { font: 14px ui-monospace, Menlo, monospace; background: var(--soft); paddi
       <tr><td>Light ring on, motor doesn't move</td><td>Motor plug fully in? ULN2003 jumper in place? 5 V between its + and − pins? Is the Nano's L light on? If not, re-upload the code (B.3).</td></tr>
       <tr><td>Motor buzzes or shakes but doesn't turn</td><td>Wires 16–19 are out of order: A1→IN1, A2→IN2, A3→IN3, A4→IN4. Or <code>DISK_RPM</code> is set too high.</td></tr>
       <tr><td>Disk catches or clicks while turning</td><td>A screw head sticks up above the floor (E.2), or the disk isn't pushed all the way down onto the shaft (E.3).</td></tr>
-      <tr><td>Beans jam</td><td>Try <code>DIRECTION = -1</code>, or <code>UNJAM_EVERY_STEPS = 2038</code> (H.3). Very large beans may not fit the 13 mm notches.</td></tr>
+      <tr><td>Beans jam</td><td>Try <code>DIRECTION = -1</code>, <code>UNJAM_EVERY_STEPS = 2038</code> or <code>MOTOR_BOOST = 0.3</code> (H.3). Very large beans may not fit the 13 mm notches.</td></tr>
       <tr><td>No charging with a USB-C-to-C cable</td><td>The jack needs CC resistors (C.2). A USB-A-to-C cable works meanwhile.</td></tr>
       <tr><td>Base gets too hot while charging</td><td>Unplug. Advanced fix: replace the charger board's tiny resistor marked <b>122</b> (1.2 kΩ, next to the chip) with a 2.4 kΩ one (<b>242</b>). That halves the charging current and the heat; a full charge then takes about 4½ hours.</td></tr>
       <tr><td>A board won't clip in</td><td>A joint or wire is hitting a post or lip: melt the joint flatter, or bend the wire toward the middle of the board. The boost board's wires must be on its parts side (C.1). Compare the board with the size table in A.1. The Nano and the motor driver need a firm push on both ends.</td></tr>

@@ -21,7 +21,7 @@ The guide assumes no prior electronics experience. It covers tools, multimeter a
 - **Drop-in for the DF64 Gen 2:** the electronics base copies the underside of the stock hopper, so it sits on the grinder the same way.
 - **Slow, even feeding:** a 28BYJ-48 stepper turns a 5-notch disk at 12 rpm (about one notch per second). The beans fall through a drop hole and a tube straight into the grinder.
 - **Battery powered with USB-C charging:** 2000 mAh LiPo, TP4056 charger, MT3608 boost to 5 V. About 4 hours of running per charge (roughly 100 doses of 2–3 minutes). The waterproof USB-C port is on the back, away from the coffee.
-- **One-button use:** a 12 mm latching button with an LED ring is the power switch. The motor soft-starts, and stops by itself after 10 minutes if you forget it.
+- **One-button use:** a 12 mm latching button with an LED ring is the power switch. The motor starts gently, runs quietly (the code fades the current from coil to coil instead of switching it hard), and stops by itself after 10 minutes if you forget it.
 - **All electronics on one insert:** the boards, the battery, the button and the USB-C jack all go onto a single printed insert, out in the open on your table. You wire and test everything there, then slide the insert into the base until it clicks. To change the code later, pull the insert out and plug a cable into the Nano.
 - **No glue, five printed parts:** spring clips at both ends press the boards firmly into the insert, the bottom cover clicks into the body, and the base twist-locks onto the body (a 20° bayonet with one wide tab, so it only fits one way). Double-sided tape holds the battery, so its exact size doesn't matter.
 - **Easy to print:** about 5 h and 180 g of PLA on a Bambu Lab P1S. Only the body and the base need supports (tree, build plate only).
@@ -75,9 +75,10 @@ The settings are at the top of `coffee_feeder.ino`:
 
 | Setting | Default | What it does |
 |---|---|---|
-| `DISK_RPM` | `12` | Disk speed. Above about 14 the motor may skip. |
+| `DISK_RPM` | `12` | Disk speed. Slower is quieter. Above about 14 the motor may skip. |
 | `DIRECTION` | `1` | Set to `-1` to turn the disk the other way. |
 | `AUTO_STOP_MINUTES` | `10` | Stops and releases the motor if left on (`0` = never). |
+| `MOTOR_BOOST` | `0.0` | `0` is quietest. Up to `0.5` makes the motor stronger, but louder. |
 | `BATTERY_CHECK` | `false` | Set to `true` once the two optional 100 kΩ resistors are fitted (guide step C.11), to stop at low battery. |
 | `LOW_BATTERY_V` | `3.30` | Low-battery threshold, in volts. |
 | `UNJAM_EVERY_STEPS` | `0` | For example `2038`: back off briefly every half turn to free stuck beans. |
@@ -86,6 +87,7 @@ The settings are at the top of `coffee_feeder.ino`:
 
 ## Changes
 
+- **2026-12-24:** **Quieter motor.** The code now fades the current smoothly between the motor's coils instead of switching them on and off. The wiring didn't change: upload [`coffee_feeder.ino`](firmware/coffee_feeder/coffee_feeder.ino) again (guide step B.3) with the button off. If the motor ever feels too weak, raise `MOTOR_BOOST`.
 - **2026-12-22, second update:** The **boost board (MT3608)** is now squeezed at three heights, like the other boards, so thinner and shorter ones sit tight too (1.0–1.7 mm thick, 36–37.3 mm long). Only the insert changed, and the board goes in the same way. **Already printed the insert?** If your boost board is a little loose, stick about 2 mm of double-sided foam tape behind its middle; there's no need to reprint.
 - **2026-12-22:** Better clips on the **electronics insert**. Every board is now held at both ends by springs that keep pressing on it, so nothing rattles, and the hooks reach further over the boards. The motor driver and the Nano get a second clip each. The boost board now goes in differently: stand its bottom edge in two grooves, then push its top edge back until both arms click (guide step F.2). **Already have the insert from 2026-12-21?** Print only [`Electronics_Insert_P1S.3mf`](print/Electronics_Insert_P1S.3mf) (about 1 h 25 min, 35 g) and move the boards over; the base and the wiring didn't change.
 - **2026-12-21:** New **electronics insert**. All the boards, the battery, the button and the USB-C jack now go onto one part that you wire and test on the table, then slide into the base until it clicks. The base is now an empty cup with two slits; its posts and the separate charger holder are gone. The wiring list is unchanged, but the boost board's four wires now go on its parts side. The base is 4 mm taller. **Upgrading?** Print only [`New_Base_and_Insert_P1S.3mf`](print/New_Base_and_Insert_P1S.3mf) (about 2 h 20 min); the body, cover and disk didn't change.
